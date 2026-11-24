@@ -17,7 +17,7 @@
 <div class="page relative min-h-full overflow-x-clip before:pointer-events-none before:absolute before:inset-0 before:mx-auto before:w-[min(var(--col),calc(100%-2*var(--gutter)))] before:border-x before:border-line before:content-['']">
   <header class="relative border-b border-line">
     <div class="wrap flex h-14 items-center justify-between gap-4">
-      <div class="flex w-full items-center justify-between gap-4 px-[14px] 2xl:px-1!">
+      <div class="flex w-full items-center justify-between gap-4 px-1">
         <a class="flex items-center gap-[10px] text-[15px] font-semibold tracking-[-0.01em] no-underline [transition:opacity_.15s] hover:opacity-70" href="https://github.com/danieledep/postcss-autofluid" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           danieledep/postcss-autofluid
@@ -28,19 +28,19 @@
   </header>
 
   <!-- The spacer follows the old clamp(64px, 12vw, 180px): flat to 534px, then 12vw up to 1500px. -->
-  <section class="relative border-b border-line"><div class="wrap"><div class="flex items-center px-[14px] 2xl:px-0! h-16 min-[534px]:h-16 sm:h-[67.32px] md:h-[76.92px] lg:h-[98.52px] xl:h-[122.88px] 2xl:h-[144.12px] min-[1500px]:h-[180px]">
+  <section class="relative border-b border-line"><div class="wrap"><div class="flex items-center h-16 min-[534px]:h-16 sm:h-[67.32px] md:h-[76.92px] lg:h-[98.52px] xl:h-[122.88px] 2xl:h-[144.12px] min-[1500px]:h-[180px]">
     <div class="mx-1 mb-2 inline-flex items-center gap-2 self-end rounded-full bg-no-bg py-1 pr-3 pl-2 text-[13px] leading-4 font-medium text-no-ink fluid-ok:hidden"><span class="size-1.5 flex-none rounded-full bg-no-mark"></span><span>Fluid styles not supported in this browser</span></div>
   </div></div></section>
 
   <section class="relative border-b border-line">
     <div class="wrap">
       <!-- One column with a row gap, two columns from xl. The top padding changes with that switch, so it steps (!). -->
-      <div class="grid grid-cols-1 gap-y-6 px-[14px] pt-7 pb-10 2xl:px-0! xl:grid-cols-[minmax(0,1fr)_446px] xl:items-start xl:gap-x-12 xl:pt-[2px]!">
+      <div class="grid grid-cols-1 gap-y-6 px-1 pt-7 pb-10 xl:grid-cols-[minmax(0,1fr)_442px] xl:items-start xl:gap-x-12 xl:pt-[2px]!">
         <div>
           <!-- Lead size follows the old clamp(19px, 1.9vw, 24px), 17px on phones. -->
-          <div class="m-0 max-w-[820px] pl-1 leading-[1.5] tracking-[-0.01em] text-pretty text-muted text-[17px] sm:text-[19px] min-[1000px]:text-[19px] xl:text-[19.46px] 2xl:text-[22.82px] min-[1263px]:text-[24px]"><h1 class="m-0 inline [font-size:inherit] [line-height:inherit] [letter-spacing:inherit] font-medium text-ink">postcss-autofluid makes responsive styles fluid, with no&nbsp;code changes.</h1> Keep writing <code class="font-mono text-[0.8em] whitespace-nowrap text-ink"><span class="rounded-[4px] bg-ed-bp-bg px-1 py-px text-ed-bp">text-2xl</span> <span class="rounded-[4px] bg-ed-bp-bg px-1 py-px text-ed-bp">md:text-4xl</span></code> or&nbsp;regular CSS, with no new syntax and no config. Whenever two&nbsp;breakpoints set&nbsp;a&nbsp;value, the&nbsp;value grows smoothly between them. Browsers that don’t&nbsp;support <a class="font-medium text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function" target="_blank" rel="noopener">CSS&nbsp;@functions</a> stay as&nbsp;they are.</div>
+          <div class="m-0 max-w-[816px] leading-[1.5] tracking-[-0.01em] text-pretty text-muted text-[17px] sm:text-[19px] min-[1000px]:text-[19px] xl:text-[19.46px] 2xl:text-[22.82px] min-[1263px]:text-[24px]"><h1 class="m-0 inline [font-size:inherit] [line-height:inherit] [letter-spacing:inherit] font-medium text-ink">postcss-autofluid makes responsive styles fluid, with no&nbsp;code changes.</h1> Keep writing <code class="font-mono text-[0.8em] whitespace-nowrap text-ink"><span class="rounded-[4px] bg-ed-bp-bg px-1 py-px text-ed-bp">text-2xl</span> <span class="rounded-[4px] bg-ed-bp-bg px-1 py-px text-ed-bp">md:text-4xl</span></code> or&nbsp;regular CSS, with no new syntax and no config. Whenever two&nbsp;breakpoints set&nbsp;a&nbsp;value, the&nbsp;value grows smoothly between them. Browsers that don’t&nbsp;support <a class="font-medium text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function" target="_blank" rel="noopener">CSS&nbsp;@functions</a> stay as&nbsp;they are.</div>
         </div>
-        <div class="flex max-w-[906px] flex-wrap gap-2 xl:mt-[2px] xl:mr-1 xl:max-w-none xl:flex-col xl:flex-nowrap">
+        <div class="flex max-w-[906px] flex-wrap gap-2 xl:mt-[2px] xl:max-w-none xl:flex-col xl:flex-nowrap">
           <div class="flex min-w-0 flex-[1_1_380px] items-center gap-2 rounded-xl border border-line bg-surface py-1.5 pr-1.5 pl-[18px] xl:w-full xl:flex-none">
             <code class="min-w-0 flex-1 overflow-x-auto font-mono text-[11.75px] whitespace-nowrap text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:overflow-hidden xl:text-ellipsis"><span class="text-muted select-none">$ </span>npm install -D postcss-autofluid</code>
             <button type="button" class="min-w-[92px] flex-none cursor-pointer rounded-[7px] border-0 bg-btn px-3.5 py-[11.5px] [font:500_13px/1_var(--sans)] text-btn-ink hover:opacity-[.88] motion-safe:[transition:opacity_.15s] xl:min-w-[78px]" aria-label="Copy install command" data-copy="npm install -D postcss-autofluid">Copy</button>
@@ -132,17 +132,17 @@
 
   <section class="relative border-b border-line">
     <div class="wrap">
-      <div class="px-[14px] py-10 text-[14px] leading-[1.5] text-muted 2xl:px-1!">
+      <div class="px-1 py-10 text-[14px] leading-[1.5] text-muted">
         <div class="flex flex-col gap-10">
           <div>
             <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">What becomes fluid</h2>
             <p class="mx-0 mt-4 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Type and spacing in <code class="chip align-[.08em] text-[.78em]">px</code>, <code class="chip align-[.08em] text-[.78em]">rem</code> and <code class="chip align-[.08em] text-[.78em]">em</code>: margins, paddings, gaps and insets, <code class="chip align-[.08em] text-[.78em]">font-size</code>, <code class="chip align-[.08em] text-[.78em]">line-height</code>, <code class="chip align-[.08em] text-[.78em]">letter-spacing</code>, widths and heights, border radii. The fluid layer adds about 15% more CSS after compression.</p>
           </div>
-          <div class="border-t border-line pt-10 pb-0 -mx-[14px] px-[14px] 2xl:-mx-1! 2xl:px-1!">
+          <div class="border-t border-line pt-10 pb-0 -mx-1 px-1">
             <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">What doesn&rsquo;t become fluid</h2>
             <p class="mx-0 mt-4 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Percentages, viewport units, transforms, opacity and border widths.<br class="hidden lg:inline"> Their responsive values are usually a switch between states, and a curve would break&nbsp;it. Each group can be opted in. To keep a single value stepped, mark it important, like <code class="chip align-[.08em] text-[.78em]">md:mt-8!</code>, or list the whole property in <code class="chip align-[.08em] text-[.78em]">exclude</code>.</p>
           </div>
-          <div class="border-t border-line pt-10 pb-0 -mx-[14px] px-[14px] 2xl:-mx-1! 2xl:px-1!">
+          <div class="border-t border-line pt-10 pb-0 -mx-1 px-1">
             <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">Nothing breaks</h2>
             <p class="mx-0 mt-4 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Everything the plugin generates sits behind <code class="chip align-[.08em] text-[.78em]">@supports</code>. <a class="text-inherit decoration-1 underline-offset-3 hover:text-ink" href="https://caniuse.com/mdn-css_at-rules_function" target="_blank" rel="noopener">Chromium 139+</a> gets fluid sizing. Unsupported browsers get your original styles, untouched.</p>
           </div>
@@ -153,7 +153,7 @@
 
   <section class="relative border-b border-line">
     <div class="wrap">
-      <div class="px-[14px] py-10 text-[14px] leading-[1.5] text-muted 2xl:px-1!">
+      <div class="px-1 py-10 text-[14px] leading-[1.5] text-muted">
         <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-2">Options</h2>
         <p class="mx-0 mt-0 mb-6 max-w-[64ch] text-[15px] leading-[1.5] text-pretty text-muted">All optional. The defaults already cover type and spacing, so most projects don&rsquo;t need these. Every option is explained in the <a class="text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://github.com/danieledep/postcss-autofluid#options" target="_blank" rel="noopener">README.md</a>.</p>
         <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-6 py-5"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
@@ -177,7 +177,7 @@ export default {
 
   <section class="relative border-b border-line">
     <div class="wrap">
-      <div class="border-b border-line px-[14px] pt-10 pb-4 2xl:px-1!">
+      <div class="border-b border-line px-1 pt-10 pb-4">
         <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-0">Setup</h2>
         <div class="setup-tabs mt-4 inline-flex gap-1 rounded-[10px] border border-line bg-surface p-1 lg:hidden" role="tablist" aria-label="Setup">
           <button type="button" class="cursor-pointer rounded-[7px] border-0 bg-transparent px-3 py-2 [font:500_13px/16px_var(--sans)] text-muted aria-selected:bg-btn aria-selected:text-btn-ink" role="tab" aria-selected="true" data-tab="0">Vite</button>
@@ -186,7 +186,7 @@ export default {
         </div>
       </div>
       <!-- One note at a time below lg, picked by the tabs; three columns from lg. -->
-      <div class="setup group grid grid-cols-1 px-[14px] 2xl:px-0! lg:grid-cols-3 lg:grid-rows-[auto_1fr]" data-active="0">
+      <div class="setup group grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_1fr]" data-active="0">
         <div class="grid min-w-0 gap-y-4 py-10 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-1 lg:pr-10! max-lg:group-data-[active=1]:hidden max-lg:group-data-[active=2]:hidden">
           <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">Vite.</h3> <p class="inline m-0">Keep <code class="chip text-[12px]">@tailwindcss/vite</code> and add a <code class="chip text-[12px]">postcss.config.js</code> with the plugin. Don’t switch the CSS transformer to Lightning&nbsp;CSS.</p></div>
           <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-4 py-3.5"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
@@ -220,7 +220,7 @@ module.exports = {
 
   <footer>
     <div class="wrap flex h-14 items-center justify-between gap-4 text-[13px] text-muted max-sm:h-auto max-sm:flex-col max-sm:items-start max-sm:py-6">
-      <div class="flex w-full flex-wrap items-center justify-between gap-4 px-[14px] 2xl:px-0!">
+      <div class="flex w-full flex-wrap items-center justify-between gap-4">
         <span>MIT License · A PostCSS plugin · Not affiliated with Tailwind Labs Inc.</span>
         <nav class="flex gap-6" aria-label="Links">
           <a class="no-underline hover:text-ink" href="https://www.npmjs.com/package/postcss-autofluid" target="_blank" rel="noopener">npm</a>
