@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="postcss-autofluid makes Tailwind and CSS responsive styles fluid between breakpoints, with no code changes.">
+<title>postcss-autofluid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/src/main.css">
+</head>
+<body>
+<!-- Layout: one centered column framed by hairlines that run edge to edge; rows are full-width bands.
+     Every responsive size below is plain responsive Tailwind; postcss-autofluid makes it fluid.
+     A breakpoint value marked ! (like lg:px-40!) is a layout switch and keeps stepping. -->
+<div class="page relative min-h-full overflow-x-clip before:pointer-events-none before:absolute before:inset-0 before:mx-auto before:w-[min(var(--col),calc(100%-2*var(--gutter)))] before:border-x before:border-line before:content-['']">
+  <header class="relative border-b border-line">
+    <div class="wrap flex h-56 items-center justify-between gap-16">
+      <div class="flex w-full items-center justify-between gap-16 px-4">
+        <a class="flex items-center gap-10 text-[15px] font-semibold tracking-[-0.01em] no-underline [transition:opacity_.15s] hover:opacity-70" href="https://github.com/danieledep/postcss-autofluid" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          danieledep/postcss-autofluid
+        </a>
+        <div class="whitespace-nowrap text-[13px] text-muted"><span class="hidden sm:inline">a PostCSS plugin</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- The spacer follows the old clamp(64px, 12vw, 180px): flat to 534px, then 12vw up to 1500px. -->
+  <section class="relative border-b border-line"><div class="wrap"><div class="flex items-center h-64 min-[534px]:h-64 sm:h-67.25 md:h-77 lg:h-98.5 xl:h-123 2xl:h-144 min-[1500px]:h-180">
+    <div class="mx-4 mb-8 inline-flex items-center gap-8 self-end rounded-full bg-no-bg py-4 pr-12 pl-8 text-[13px] leading-16 font-medium text-no-ink fluid-ok:hidden"><span class="size-6 flex-none rounded-full bg-no-mark"></span><span>Fluid styles not supported in this browser</span></div>
+  </div></div></section>
+
+  <section class="relative border-b border-line">
+    <div class="wrap">
+      <!-- One column with a row gap, two columns from xl. The top padding changes with that switch, so it steps (!). -->
+      <div class="grid grid-cols-1 gap-y-24 px-4 pt-28 pb-40 xl:grid-cols-[minmax(0,1fr)_442px] xl:items-start xl:gap-x-48 xl:pt-2!">
+        <div>
+          <!-- Lead size follows the old clamp(19px, 1.9vw, 24px), 17px on phones. -->
+          <div class="m-0 max-w-816 leading-[1.5] tracking-[-0.01em] text-pretty text-muted text-[17px] sm:text-[19px] min-[1000px]:text-[19px] xl:text-[19.46px] 2xl:text-[22.82px] min-[1263px]:text-[24px]"><h1 class="m-0 inline [font-size:inherit] [line-height:inherit] [letter-spacing:inherit] font-medium text-ink">postcss-autofluid makes responsive styles fluid, with no&nbsp;code changes.</h1> Keep writing <code class="font-mono text-[0.8em] whitespace-nowrap text-ink"><span class="rounded-[4px] bg-ed-bp-bg px-4 py-1 text-ed-bp">text-2xl</span> <span class="rounded-[4px] bg-ed-bp-bg px-4 py-1 text-ed-bp">md:text-4xl</span></code> or&nbsp;regular CSS, with no new syntax and no config. Whenever two&nbsp;breakpoints set&nbsp;a&nbsp;value, the&nbsp;value grows smoothly between them. Browsers that don’t&nbsp;support <a class="font-medium text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function" target="_blank" rel="noopener">CSS&nbsp;@functions</a> stay as&nbsp;they are.</div>
+        </div>
+        <div class="grid max-w-906 grid-cols-1 gap-8 md:grid-cols-2 xl:mt-2 xl:max-w-none xl:grid-cols-1">
+          <div class="flex min-w-0 items-center gap-8 rounded-xl border border-line bg-surface py-6 pr-6 pl-18">
+            <code class="min-w-0 flex-1 overflow-x-auto font-mono text-[11.75px] whitespace-nowrap text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:overflow-hidden xl:text-ellipsis"><span class="text-muted select-none">$ </span>npm install -D postcss-autofluid</code>
+            <button type="button" class="min-w-92 flex-none cursor-pointer rounded-[7px] border-0 bg-btn px-14 py-11.5 [font:500_13px/1_var(--sans)] text-btn-ink hover:opacity-[.88] motion-safe:[transition:opacity_.15s] xl:min-w-78" aria-label="Copy install command" data-copy="npm install -D postcss-autofluid">Copy</button>
+          </div>
+          <div class="flex min-w-0 items-center gap-8 rounded-xl border border-line bg-surface py-6 pr-6 pl-18 xl:items-start">
+            <code class="min-w-0 flex-1 overflow-hidden font-mono text-[11.75px] text-ellipsis whitespace-nowrap text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:my-7 xl:line-clamp-4 xl:text-clip xl:leading-[1.6] xl:text-balance xl:whitespace-normal"><span class="text-muted select-none">Prompt: </span>Add postcss-autofluid to this project. Install it as a dev dependency with npm install <span class="whitespace-nowrap">-D</span> postcss-autofluid, then add 'postcss-autofluid': {} to the plugins in postcss.config.js, after Tailwind. If the project uses @tailwindcss/vite, create postcss.config.js with just this plugin. Don't change any markup or classes.</code>
+            <button type="button" class="min-w-92 flex-none cursor-pointer rounded-[7px] border-0 bg-btn px-14 py-11.5 [font:500_13px/1_var(--sans)] text-btn-ink hover:opacity-[.88] motion-safe:[transition:opacity_.15s] xl:min-w-78" aria-label="Copy prompt for your coding agent" data-copy="Add postcss-autofluid to this project. Install it as a dev dependency with npm install -D postcss-autofluid, then add &#39;postcss-autofluid&#39;: {} to the plugins in postcss.config.js, after Tailwind. If the project uses @tailwindcss/vite, create postcss.config.js with just this plugin. Don&#39;t change any markup or classes.">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative border-b border-line">
+    <div class="wrap">
+      <!-- Below lg only the editor shows, 4px from the frame lines like the rest of the page. From lg the stage's
+           margins keep the demo window off the frame lines, following the old clamp(16px, 2.5vw, 32px) on the left
+           and leaving 22px on the right for the grabber; they have no base value, so they start at lg. -->
+      <div class="px-4 py-40">
+        <div class="relative grid min-w-0 lg:ml-16.5 xl:ml-21.5 2xl:ml-26 min-[1280px]:ml-28 lg:mr-22.5 xl:mr-27.5 2xl:mr-32 min-[1280px]:mr-34" id="stage">
+          <!-- The editor sits behind the floating demo window, offset down and to the right. -->
+          <div role="figure" class="z-0 min-w-0 self-start justify-self-end overflow-hidden rounded-[14px] border border-ed-border bg-ed-bg shadow-[0_24px_48px_-28px_rgba(0,0,0,.25)] [--color-primary-hover:var(--ed-sb-hover)] [--color-primary:var(--ed-sb)] [grid-area:1/1] w-full lg:w-[min(780px,calc(100%-360px))] lg:mt-72 lg:mb-32" aria-label="The markup behind the demo">
+            <div class="flex items-center gap-14 border-b border-ed-border bg-ed-bar px-14 py-10">
+              <div class="flex flex-none gap-6" aria-hidden="true"><i class="block size-10 rounded-full bg-ed-lights"></i><i class="block size-10 rounded-full bg-ed-lights"></i><i class="block size-10 rounded-full bg-ed-lights"></i></div>
+              <div class="ml-auto flex gap-4" role="tablist" aria-label="Files">
+                <button type="button" class="ed-tab cursor-pointer rounded-md border-0 bg-transparent px-10 py-7 [font:500_11.5px/1_var(--mono)] text-ed-tab hover:text-ed-tab-on aria-selected:bg-ed-tab-on-bg aria-selected:text-ed-tab-on lg:pointer-events-none" role="tab" id="tab-html" aria-selected="true" aria-controls="pane-html">index.html</button>
+                <button type="button" class="ed-tab cursor-pointer rounded-md border-0 bg-transparent px-10 py-7 [font:500_11.5px/1_var(--mono)] text-ed-tab hover:text-ed-tab-on aria-selected:bg-ed-tab-on-bg aria-selected:text-ed-tab-on lg:hidden" role="tab" id="tab-css" aria-selected="false" aria-controls="pane-css">build.css</button>
+              </div>
+            </div>
+            <pre class="ed-code m-0 max-h-400 overflow-auto overscroll-contain px-20 pt-18 pb-22 font-mono text-[11px] sm:text-[11.75px] leading-[1.75] text-ed-code [tab-size:2] lg:h-280 lg:max-h-none" id="pane-html" role="tabpanel" aria-labelledby="tab-html"><code class="[font:inherit]" id="ed-code">&lt;main class="flex flex-col <span class="bp">gap-5</span> <span class="bp">lg:gap-12</span> <span class="bp">p-5</span> <span class="bp">pb-8</span> <span class="bp">lg:p-14</span> <span class="bp">lg:pb-24</span>"&gt;
+  &lt;div class="grid grid-cols-2 <span class="bp">h-[220px]</span> <span class="bp">lg:h-[440px]</span> <span class="bp">gap-1</span> <span class="bp">lg:gap-5</span>"&gt;
+    &lt;img src="cabin.jpg" alt="" class="size-full <span class="bp">rounded-xl</span> <span class="bp">lg:rounded-[20px]</span> object-cover"&gt;
+    &lt;img src="cabin-2.jpg" alt="" class="size-full <span class="bp">rounded-xl</span> <span class="bp">lg:rounded-[20px]</span> object-cover"&gt;
+  &lt;/div&gt;
+
+  &lt;div class="grid grid-cols-[1fr_auto] <span class="bp">gap-x-4</span> <span class="bp">lg:gap-x-10</span>"&gt;
+    &lt;p class="col-span-2 <span class="bp">text-xs</span> <span class="bp">md:text-base</span> <span class="bp">xl:text-lg</span> font-bold uppercase tracking-wider text-zinc-500 <span class="bp">mb-2</span> <span class="bp">lg:mb-5</span>"&gt;
+      <span class="tx">2 bedrooms</span>
+    &lt;/p&gt;
+    &lt;h1 class="<span class="bp">text-[32px]</span> <span class="bp">md:text-[48px]</span> <span class="bp">xl:text-[72px]</span> font-semibold tracking-tighter text-balance leading-none"&gt;
+      <span class="tx">A log cabin deep in the snowy pines</span>
+    &lt;/h1&gt;
+    &lt;a href="#book" class="inline-flex items-center <span class="bp">text-sm</span> <span class="bp">md:text-xl</span> <span class="bp">xl:text-[26px]</span> gap-[.55em] rounded-full bg-zinc-900 font-medium text-white transition-colors hover:bg-zinc-700 <span class="bp">px-4</span> <span class="bp">lg:px-9</span> <span class="bp">xl:px-12</span> <span class="bp">py-2</span> <span class="bp">lg:py-5</span> <span class="bp">xl:py-6</span>"&gt;
+      &lt;svg class="size-[1.15em]" …&gt;<span class="tx">&lt;!-- calendar --&gt;</span>&lt;/svg&gt; <span class="tx">Book</span>
+    &lt;/a&gt;
+    &lt;p class="col-span-2 flex <span class="bp">mt-3</span> <span class="bp">lg:mt-7</span> <span class="bp">text-sm</span> <span class="bp">md:text-xl</span> <span class="bp">xl:text-2xl</span> text-zinc-900 tabular-nums divide-x *:px-[.9em] first:*:pl-0"&gt;
+      &lt;span class="inline-flex items-center gap-[.4em]"&gt;&lt;svg class="size-[1.05em]" …&gt;<span class="tx">&lt;!-- star --&gt;</span>&lt;/svg&gt; &lt;b class="font-semibold"&gt;<span class="tx">4.92</span>&lt;/b&gt; <span class="tx">(62)</span>&lt;/span&gt;
+      &lt;span class="inline-flex items-center gap-[.4em]"&gt;&lt;svg class="size-[1.05em]" …&gt;<span class="tx">&lt;!-- pin --&gt;</span>&lt;/svg&gt; <span class="tx">Pallas, Lapland</span>&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;p class="col-span-2 <span class="bp">mt-3</span> <span class="bp">lg:mt-7</span> <span class="bp">text-base</span> <span class="bp">md:text-[19px]</span> <span class="bp">xl:text-2xl</span> text-pretty text-zinc-500 max-w-[32em]"&gt;
+      <span class="tx">Wood stove, a loft under the dormer windows and a deck that looks</span>
+      <span class="tx">into the forest. Mornings are quiet enough to hear snow slide off</span>
+      <span class="tx">the roof, and evenings end in the sauna, ten steps from the back</span>
+      <span class="tx">door. Ski trails start at the gate; the village is a short walk. Two</span>
+      <span class="tx">nights minimum.</span>
+    &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+            <div class="hidden lg:flex lg:justify-end lg:border-y lg:border-ed-border lg:bg-ed-bar lg:px-14 lg:py-8" aria-hidden="true"><span class="cursor-default rounded-md px-10 py-7 [font:500_11.5px/1_var(--mono)] bg-ed-tab-on-bg text-ed-tab-on">build.css</span></div>
+            <pre class="ed-code m-0 max-h-400 overflow-auto overscroll-contain px-0 pt-18 pb-22 font-mono text-[11px] sm:text-[11.75px] leading-[1.75] text-ed-code [tab-size:2] lg:h-280 lg:max-h-none" id="pane-css" role="tabpanel" aria-labelledby="tab-css"><code class="inline-block min-w-full [font:inherit]"><span class="ln">/* Tailwind's output for the h1 and main, unchanged */</span><span class="ln">.p-5 { padding: calc(var(--spacing) * 5) }</span><span class="ln">.text-\[32px\] { font-size: 32px }</span><span class="ln">@media (width &gt;= 48rem) {</span><span class="ln">  .md\:text-\[48px\] { font-size: 48px }</span><span class="ln">}</span><span class="ln">@media (width &gt;= 64rem) {</span><span class="ln">  .lg\:p-14 { padding: calc(var(--spacing) * 14) }</span><span class="ln">}</span><span class="ln">@media (width &gt;= 80rem) {</span><span class="ln">  .xl\:text-\[72px\] { font-size: 72px }</span><span class="ln">}</span><span class="ln"> </span><span class="ln add">/* Appended by postcss-autofluid */</span><span class="ln add">@supports (top: --fl()) {</span><span class="ln add">  @function --fl(--v0, --v48rem, --v64rem, --v80rem) { /* one shared interpolator */ }</span><span class="ln add"> </span><span class="ln add">  @function --fl-font-size() {</span><span class="ln add">    result: --fl(var(--fl-font-size-0), var(--fl-font-size-48rem), var(--fl-font-size-80rem));</span><span class="ln add">  }</span><span class="ln add">  @function --fl-padding() {</span><span class="ln add">    result: --fl(var(--fl-padding-0), var(--fl-padding-64rem));</span><span class="ln add">  }</span><span class="ln add"> </span><span class="ln add">  @layer utilities {</span><span class="ln add">    .p-5 { --fl-padding-0: calc(var(--spacing) * 5); padding: --fl-padding() }</span><span class="ln add">    .lg\:p-14 { --fl-padding-64rem: calc(var(--spacing) * 14) }</span><span class="ln add">    .text-\[32px\] { --fl-font-size-0: 32px; font-size: --fl-font-size() }</span><span class="ln add">    .md\:text-\[48px\] { --fl-font-size-48rem: 48px }</span><span class="ln add">    .xl\:text-\[72px\] { --fl-font-size-80rem: 72px }</span><span class="ln add"> </span><span class="ln add">    @media (width &gt;= 48rem) {</span><span class="ln add">      .md\:text-\[48px\] { font-size: --fl-font-size() }</span><span class="ln add">    }</span><span class="ln add">    @media (width &gt;= 64rem) {</span><span class="ln add">      .lg\:p-14 { padding: --fl-padding() }</span><span class="ln add">    }</span><span class="ln add">    @media (width &gt;= 80rem) {</span><span class="ln add">      .xl\:text-\[72px\] { font-size: --fl-font-size() }</span><span class="ln add">    }</span><span class="ln add">  }</span><span class="ln add">}</span></code></pre>
+          </div>
+          <div class="relative z-[1] hidden w-full self-start justify-self-start overflow-hidden rounded-[14px] border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,.06),0_28px_60px_-24px_rgba(0,0,0,.35)] [grid-area:1/1] lg:block" id="win">
+            <div class="flex items-center gap-12 border-b border-line px-14 py-10">
+              <div class="flex flex-none gap-6" aria-hidden="true"><i class="block size-10 rounded-full bg-line"></i><i class="block size-10 rounded-full bg-line"></i><i class="block size-10 rounded-full bg-line"></i></div>
+            </div>
+            <div class="relative overflow-hidden" id="clip">
+            <!-- A page laid out at the simulated width and scaled down; the script sets every --var
+                 to its fluid value for that width. -->
+            <div class="absolute top-0 left-0 flex origin-top-left flex-col gap-(--gap) p-(--pad) pb-(--pb) text-ink" id="mini">
+              <div class="grid h-(--photo) grid-cols-2 gap-(--pg)">
+                <img class="block size-full min-h-0 max-w-none rounded-(--r) bg-line object-cover object-[50%_55%]" alt="Log cabin with a snow-covered green metal roof among tall pines" src="./src/images/cabin.jpg">
+                <img class="block size-full min-h-0 max-w-none rounded-(--r) bg-line object-cover object-[50%_55%]" alt="Front of the log cabin, its fenced deck buried in snow" src="./src/images/cabin-2.jpg">
+              </div>
+              <div class="grid grid-cols-[1fr_auto] items-start gap-x-(--gx)" id="c-body">
+                <div class="col-span-full mb-(--ebm) text-(length:--eb) font-bold tracking-[.05em] text-muted uppercase">2 bedrooms</div>
+                <h3 class="m-0 text-(length:--h) leading-none font-semibold tracking-[-0.05em] text-balance">A log cabin deep in the snowy pines</h3>
+                <div class="flex flex-wrap items-center gap-x-20 gap-y-12 text-(length:--cta) font-medium"><span class="inline-flex cursor-pointer items-center gap-[.55em] rounded-full bg-btn px-(--bpx) py-(--bpy) whitespace-nowrap text-btn-ink select-none [transition:background-color_.2s] hover:bg-btn-hover"><svg class="size-[1.15em] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Book</span></div>
+                <div class="col-span-full mt-(--mt) flex text-(length:--sub) whitespace-nowrap text-ink tabular-nums"><span class="inline-flex items-center gap-[.4em] pr-[.9em] leading-[1.1]"><svg class="size-[1.05em] flex-none text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span><b class="font-semibold text-ink">4.92</b> (62)</span></span><span class="inline-flex items-center gap-[.4em] border-l border-line px-[.9em] leading-[1.1]"><svg class="size-[1.05em] flex-none text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pallas, Lapland</span></div>
+                <p class="col-span-full mx-0 mt-(--mt) mb-0 max-w-[32em] text-(length:--p) leading-[1.5] text-pretty text-muted">Wood stove, a loft under the dormer windows and a deck that looks into the forest. Mornings are quiet enough to hear snow slide off the roof, and evenings end in the sauna, ten steps from the back door. Ski trails start at the gate; the village is a short walk. Two nights minimum.</p>
+              </div>
+            </div>
+            </div>
+          </div>
+          <button class="group absolute top-0 -right-22 bottom-0 z-[2] hidden w-22 cursor-ew-resize touch-none place-items-center border-0 bg-transparent p-0 focus-visible:outline-none lg:grid" id="grab" type="button" role="slider" aria-label="Window width" aria-valuemin="390" aria-valuemax="920" aria-valuenow="390"><span class="block h-44 w-5 rounded-[99px] bg-(--color-primary) group-hover:bg-(--color-primary-hover) group-focus-visible:bg-(--color-primary-hover) group-focus-visible:shadow-[0_0_0_3px_var(--line)] group-[.drag]:bg-(--color-primary-hover) motion-safe:[transition:background_.15s,height_.2s] motion-safe:group-[.drag]:h-56"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative border-b border-line">
+    <div class="wrap">
+      <div class="px-4 py-40 text-[14px] leading-[1.5] text-muted">
+        <div class="flex flex-col gap-40">
+          <div>
+            <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">What becomes fluid</h2>
+            <p class="mx-0 mt-16 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Type and spacing in <code class="chip align-[.08em] text-[.78em]">px</code>, <code class="chip align-[.08em] text-[.78em]">rem</code> and <code class="chip align-[.08em] text-[.78em]">em</code>: margins, paddings, gaps and insets, <code class="chip align-[.08em] text-[.78em]">font-size</code>, <code class="chip align-[.08em] text-[.78em]">line-height</code>, <code class="chip align-[.08em] text-[.78em]">letter-spacing</code>, widths and heights, border radii. The fluid layer adds about 15% more CSS after compression.</p>
+          </div>
+          <div class="border-t border-line pt-40 pb-0 -mx-4 px-4">
+            <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">What doesn&rsquo;t become fluid</h2>
+            <p class="mx-0 mt-16 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Percentages, viewport units, transforms, opacity and border widths.<br class="hidden lg:inline"> Their responsive values are usually a switch between states, and a curve would break&nbsp;it. Each group can be opted in. To keep a single value stepped, mark it important, like <code class="chip align-[.08em] text-[.78em]">md:mt-8!</code>, or list the whole property in <code class="chip align-[.08em] text-[.78em]">exclude</code>.</p>
+          </div>
+          <div class="border-t border-line pt-40 pb-0 -mx-4 px-4">
+            <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">Nothing breaks</h2>
+            <p class="mx-0 mt-16 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Everything the plugin generates sits behind <code class="chip align-[.08em] text-[.78em]">@supports</code>. <a class="text-inherit decoration-1 underline-offset-3 hover:text-ink" href="https://caniuse.com/mdn-css_at-rules_function" target="_blank" rel="noopener">Chromium 139+</a> gets fluid sizing. Unsupported browsers get your original styles, untouched.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative border-b border-line">
+    <div class="wrap">
+      <div class="px-4 py-40 text-[14px] leading-[1.5] text-muted">
+        <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-8">Options</h2>
+        <p class="mx-0 mt-0 mb-24 max-w-[64ch] text-[15px] leading-[1.5] text-pretty text-muted">All optional. The defaults already cover type and spacing, so most projects don&rsquo;t need these. Every option is explained in the <a class="text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://github.com/danieledep/postcss-autofluid#options" target="_blank" rel="noopener">README.md</a>.</p>
+        <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-24 py-20"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},
+    'postcss-autofluid': {
+      prefix: 'fl',                     <span class="cm">// token and function names: `--fl-&lt;name&gt;-&lt;bp&gt;`, `--fl_&lt;hash&gt;()`</span>
+      minWidth: '20rem',                <span class="cm">// viewport where the base (unprefixed) value sits; a number is px</span>
+      containerMinWidth: …,             <span class="cm">// container width where the base value sits for `@md:` and friends; defaults to `minWidth`</span>
+      include: [],                      <span class="cm">// opt-in groups like `percentages` or `transforms`; `all` for every group</span>
+      properties: [...],                <span class="cm">// replaces the default type-and-spacing list (see `lib/options.js`)</span>
+      exclude: [],                      <span class="cm">// properties to leave out</span>
+      layers: ['utilities'],            <span class="cm">// layer names to read; `null`: every rule; `auto`: `utilities` if present, else all</span>
+    },
+  },
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative border-b border-line">
+    <div class="wrap">
+      <div class="border-b border-line px-4 pt-40 pb-16">
+        <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-0">Setup</h2>
+        <div class="setup-tabs mt-16 inline-flex gap-4 rounded-[10px] border border-line bg-surface p-4 lg:hidden" role="tablist" aria-label="Setup">
+          <button type="button" class="cursor-pointer rounded-[7px] border-0 bg-transparent px-12 py-8 [font:500_13px/16px_var(--sans)] text-muted aria-selected:bg-btn aria-selected:text-btn-ink" role="tab" aria-selected="true" data-tab="0">Vite</button>
+          <button type="button" class="cursor-pointer rounded-[7px] border-0 bg-transparent px-12 py-8 [font:500_13px/16px_var(--sans)] text-muted aria-selected:bg-btn aria-selected:text-btn-ink" role="tab" aria-selected="false" data-tab="1">PostCSS</button>
+          <button type="button" class="cursor-pointer rounded-[7px] border-0 bg-transparent px-12 py-8 [font:500_13px/16px_var(--sans)] text-muted aria-selected:bg-btn aria-selected:text-btn-ink" role="tab" aria-selected="false" data-tab="2">CommonJS</button>
+        </div>
+      </div>
+      <!-- One note at a time below lg, picked by the tabs; three columns from lg. -->
+      <div class="setup group grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_1fr]" data-active="0">
+        <div class="grid min-w-0 gap-y-16 py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pr-40! max-lg:group-data-[active=1]:hidden max-lg:group-data-[active=2]:hidden">
+          <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">Vite.</h3> <p class="inline m-0">Keep <code class="chip text-[12px]">@tailwindcss/vite</code> and add a <code class="chip text-[12px]">postcss.config.js</code> with the plugin. Don’t switch the CSS transformer to Lightning&nbsp;CSS.</p></div>
+          <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
+<span class="cm">// vite.config.js keeps tailwindcss()</span>
+export default {
+  plugins: {
+<span class="add">    'postcss-autofluid': {},</span>  },
+}</code></pre>
+        </div>
+        <div class="grid min-w-0 gap-y-16 py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:px-40! lg:border-l lg:border-line max-lg:group-data-[active=0]:hidden max-lg:group-data-[active=2]:hidden">
+          <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">PostCSS.</h3> <p class="inline m-0">List it after <code class="chip text-[12px]">@tailwindcss/postcss</code>, because it reads Tailwind’s output. Works with the defaults.</p></div>
+          <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},
+<span class="add">    'postcss-autofluid': {},</span>  },
+}</code></pre>
+        </div>
+        <div class="grid min-w-0 gap-y-16 py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pl-40! lg:border-l lg:border-line max-lg:group-data-[active=0]:hidden max-lg:group-data-[active=1]:hidden">
+          <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">CommonJS.</h3> <p class="inline m-0">For <code class="chip text-[12px]">postcss-loader</code> in Webpack, Laravel Mix and Gulp. Same rule: after Tailwind.</p></div>
+          <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
+module.exports = {
+  plugins: [
+    require('@tailwindcss/postcss'),
+<span class="add">    require('postcss-autofluid'),</span>  ],
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap flex h-56 items-center justify-between gap-16 text-[13px] text-muted max-sm:h-auto max-sm:flex-col max-sm:items-start max-sm:py-24">
+      <div class="flex w-full flex-wrap items-center justify-between gap-16">
+        <span>MIT License · A PostCSS plugin · Not affiliated with Tailwind Labs Inc.</span>
+        <nav class="flex gap-24" aria-label="Links">
+          <a class="no-underline hover:text-ink" href="https://www.npmjs.com/package/postcss-autofluid" target="_blank" rel="noopener">npm</a>
+          <a class="no-underline hover:text-ink" href="https://github.com/danieledep/postcss-autofluid" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
