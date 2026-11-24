@@ -138,9 +138,9 @@
     .ed-code { scrollbar-width: thin; scrollbar-color: transparent transparent; }
     .ed-code:hover { scrollbar-color: var(--color-primary) transparent; }
   }
-  /* Split view (tablet and up): a short fade at the top and bottom edges of each pane.
+  /* Split view (from 821px): a short fade at the top and bottom edges of each pane.
      While hovered, the bottom fade moves up 8px so the horizontal scrollbar stays visible. */
-  @media (width >= 641px) {
+  @media (width >= 821px) {
     .ed-code {
       --fade: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent);
       -webkit-mask-image: var(--fade); mask-image: var(--fade);

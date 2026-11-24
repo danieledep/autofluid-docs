@@ -33,7 +33,7 @@ for (const btn of document.querySelectorAll('button[data-copy]')) {
     }
   };
   // Phones: tabs, opening on the plugin's output. Wider: split view, both panes always visible.
-  const phone = matchMedia('(max-width: 640px)');
+  const phone = matchMedia('(max-width: 820px)');
   const layout = () => {
     if (phone.matches) show(document.getElementById('tab-css'));
     else for (const t of tabs) { t.setAttribute('aria-selected', t.id === 'tab-html'); document.getElementById(t.getAttribute('aria-controls')).hidden = false; }
