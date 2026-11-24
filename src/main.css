@@ -56,6 +56,9 @@
     color-scheme: light;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
+    /* Notches and rounded corners in landscape; the page's own 12-16px gutter sits inside this. */
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
 
     --bg: #f4f4f5;
     --surface: #ffffff;
@@ -69,10 +72,6 @@
     --add-bg: #e6f4ea; --add-ink: #1e4d2f; --add-mark: #2e8b57; --no-bg: #f5e3e0; --no-ink: #7a2219; --no-mark: #a8382b;
     --sans: var(--font-sans);
     --mono: var(--font-mono);
-    --col: 1136px;
-    /* Side gutter outside the framed column. */
-    --gutter: max(16px, env(safe-area-inset-left, 0px));
-    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
     /* Scrollbar thumb; the editor swaps in its own grays. */
     --color-primary: #a3a3a3;
     --color-primary-hover: #737373;
@@ -155,14 +154,6 @@
   .snippet .cm { color: var(--muted); opacity: .8; }
   .snippet .add { display: block; position: relative; margin-inline: -16px; padding-inline: 16px; background: var(--add-bg); color: var(--add-ink); }
   .snippet .add::before { content: "+"; position: absolute; left: 5px; color: var(--add-mark); user-select: none; }
-}
-
-/* The centered column, with room for the side gutters. */
-@utility wrap {
-  max-width: calc(var(--col) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter-r);
 }
 
 /* The browser probe postcss-autofluid uses is `top: --fl()`, and a stylesheet that already
