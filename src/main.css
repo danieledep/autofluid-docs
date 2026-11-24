@@ -1,0 +1,170 @@
+/* Tailwind without Preflight: the page was designed on the browser's own defaults,
+   so only the theme and the utilities are imported. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* The page's own breakpoints. Each is the first width past one of the original
+   max-width queries (560, 640, 820 and 1200px), plus 1024px. Every responsive
+   size in index.html is written against these, and postcss-autofluid makes it
+   glide from one breakpoint to the next. */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 561px;
+  --breakpoint-md: 641px;
+  --breakpoint-lg: 821px;
+  --breakpoint-xl: 1024px;
+  --breakpoint-2xl: 1201px;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Colors follow the light and dark palettes below. */
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-btn-hover: var(--btn-hover);
+  --color-ed-bg: var(--ed-bg);
+  --color-ed-border: var(--ed-border);
+  --color-ed-bar: var(--ed-bar);
+  --color-ed-lights: var(--ed-lights);
+  --color-ed-tab: var(--ed-tab);
+  --color-ed-tab-on: var(--ed-tab-on);
+  --color-ed-tab-on-bg: var(--ed-tab-on-bg);
+  --color-ed-code: var(--ed-code);
+  --color-ed-bp: var(--ed-bp);
+  --color-ed-bp-bg: var(--ed-bp-bg);
+  --color-add-bg: var(--add-bg);
+  --color-add-ink: var(--add-ink);
+  --color-add-mark: var(--add-mark);
+  --color-no-bg: var(--no-bg);
+  --color-no-ink: var(--no-ink);
+  --color-no-mark: var(--no-mark);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    --bg: #f4f4f5;
+    --surface: #ffffff;
+    --ink: #18181b;
+    --muted: #5f5f68;
+    --line: #e2e2e5;
+    --btn: #232326;
+    --btn-ink: #fafafa;
+    --btn-hover: #3f3f46;
+    --ed-bg: #f5f5f5; --ed-border: #e0e0e0; --ed-bar: #fafafa; --ed-lights: #d9d9d9; --ed-tab: #737373; --ed-tab-on: #262626; --ed-tab-on-bg: #ececec; --ed-code: #404040; --ed-bp: #171717; --ed-bp-bg: #e5e5e5; --ed-ln: #a3a3a3; --ed-sb: #a3a3a3; --ed-sb-hover: #737373;
+    --add-bg: #e6f4ea; --add-ink: #1e4d2f; --add-mark: #2e8b57; --no-bg: #f5e3e0; --no-ink: #7a2219; --no-mark: #a8382b;
+    --sans: var(--font-sans);
+    --mono: var(--font-mono);
+    --col: 1136px;
+    /* Side gutter outside the framed column. */
+    --gutter: max(16px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+    /* Scrollbar thumb; the editor swaps in its own grays. */
+    --color-primary: #a3a3a3;
+    --color-primary-hover: #737373;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113; --surface: #1a1a1d; --ink: #f2f2f3; --muted: #a0a0a8;
+      --line: #26262a; --btn: #f2f2f3; --btn-ink: #111113; --btn-hover: #d4d4d8; --add-bg: #12261a; --add-ink: #9ad9b0; --add-mark: #3fb172; --ed-bg: #161618; --ed-border: #2a2a2e; --ed-bar: #1b1b1e; --ed-lights: #3a3a3f; --ed-tab: #8a8a92; --ed-tab-on: #f2f2f3; --ed-tab-on-bg: #2a2a2f; --ed-code: #c4c4ca; --ed-bp: #fafafa; --ed-bp-bg: #303036; --ed-ln: #5c5c63; --ed-sb: #4a4a50; --ed-sb-hover: #707078; --color-primary: #5c5c5c; --color-primary-hover: #8a8a8a; --no-bg: #2c1512; --no-ink: #eaa79e; --no-mark: #d0584a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113; --surface: #1a1a1d; --ink: #f2f2f3; --muted: #a0a0a8;
+    --line: #26262a; --btn: #f2f2f3; --btn-ink: #111113; --btn-hover: #d4d4d8; --add-bg: #12261a; --add-ink: #9ad9b0; --add-mark: #3fb172; --ed-bg: #161618; --ed-border: #2a2a2e; --ed-bar: #1b1b1e; --ed-lights: #3a3a3f; --ed-tab: #8a8a92; --ed-tab-on: #f2f2f3; --ed-tab-on-bg: #2a2a2f; --ed-code: #c4c4ca; --ed-bp: #fafafa; --ed-bp-bg: #303036; --ed-ln: #5c5c63; --ed-sb: #4a4a50; --ed-sb-hover: #707078; --color-primary: #5c5c5c; --color-primary-hover: #8a8a8a; --no-bg: #2c1512; --no-ink: #eaa79e; --no-mark: #d0584a; color-scheme: dark;
+  }
+
+  *, ::before, ::after { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #fdf5cc; color: #1c1a14; }
+
+  /* Scrollbars. Chromium and Safari style the thumb directly so only hovering the thumb darkens it;
+     Firefox has no thumb hover, so it gets the base gray through scrollbar-color. */
+  ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+  ::-webkit-scrollbar-thumb { background-color: var(--color-primary); border: 2px solid transparent; background-clip: padding-box; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--color-primary-hover); }
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--color-primary) transparent; }
+  }
+}
+
+/* Pieces repeated across hand-highlighted code, kept as small components so the
+   markup stays readable. None of them changes with the viewport. */
+@layer components {
+  /* Inline code chip */
+  .chip {
+    font-family: var(--mono); font-size: 0.8em; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px;
+    white-space: nowrap;
+  }
+
+  /* Editor code panes */
+  .ed-code .tx { font-style: italic; }
+  .ed-code .bp { color: var(--ed-bp); background: var(--ed-bp-bg); border-radius: 4px; padding: 1px 3px; }
+  .ed-code .ln { display: block; padding: 0 20px 0 0; white-space: pre; }
+  .ed-code .ln::before { content: " "; display: inline-block; width: 2.6em; text-align: center; color: var(--ed-ln); user-select: none; }
+  .ed-code .ln.add { background: var(--add-bg); color: var(--add-ink); }
+  .ed-code .ln.add::before { content: "+"; color: var(--add-mark); }
+  .ed-code::-webkit-scrollbar { height: 8px; }
+  /* Horizontal scrollbar only shows while the pointer is over the code */
+  .ed-code::-webkit-scrollbar-thumb:horizontal { background-color: transparent; }
+  .ed-code:hover::-webkit-scrollbar-thumb:horizontal { background-color: var(--color-primary); }
+  .ed-code:hover::-webkit-scrollbar-thumb:horizontal:hover { background-color: var(--color-primary-hover); }
+  @supports not selector(::-webkit-scrollbar) {
+    .ed-code { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+    .ed-code:hover { scrollbar-color: var(--color-primary) transparent; }
+  }
+  /* Split view (tablet and up): a short fade at the top and bottom edges of each pane.
+     While hovered, the bottom fade moves up 8px so the horizontal scrollbar stays visible. */
+  @media (width >= 641px) {
+    .ed-code {
+      --fade: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+      -webkit-mask-image: var(--fade); mask-image: var(--fade);
+    }
+    .ed-code:hover {
+      --fade-hover: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 28px), transparent calc(100% - 8px), #000 calc(100% - 8px));
+      -webkit-mask-image: var(--fade-hover); mask-image: var(--fade-hover);
+    }
+  }
+
+  /* Config snippets */
+  .snippet .cm { color: var(--muted); opacity: .8; }
+  .snippet .add { display: block; position: relative; margin-inline: -16px; padding-inline: 16px; background: var(--add-bg); color: var(--add-ink); }
+  .snippet .add::before { content: "+"; position: absolute; left: 5px; color: var(--add-mark); user-select: none; }
+}
+
+/* The centered column, with room for the side gutters. */
+@utility wrap {
+  max-width: calc(var(--col) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+
+/* The browser probe postcss-autofluid uses is `top: --fl()`, and a stylesheet that already
+   has it is taken for the plugin's own output and skipped. Any other dashed function asks
+   the same question. */
+@custom-variant fluid-ok {
+  @supports (top: --probe()) { @slot; }
+}
