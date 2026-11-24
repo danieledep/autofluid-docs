@@ -34,12 +34,13 @@
 
   <section class="relative border-b border-line">
     <div class="wrap">
-      <div class="px-[14px] 2xl:px-0! xl:grid xl:grid-cols-[minmax(0,1fr)_446px] xl:items-start xl:gap-x-12 xl:pt-[2px]">
-        <div class="pt-7 xl:pt-0!">
+      <!-- One column with a row gap, two columns from xl. The top padding changes with that switch, so it steps (!). -->
+      <div class="grid grid-cols-1 gap-y-6 px-[14px] pt-7 pb-10 2xl:px-0! xl:grid-cols-[minmax(0,1fr)_446px] xl:items-start xl:gap-x-12 xl:pt-[2px]!">
+        <div>
           <!-- Lead size follows the old clamp(19px, 1.9vw, 24px), 17px on phones. -->
           <div class="m-0 max-w-[820px] pl-1 leading-[1.5] tracking-[-0.01em] text-pretty text-muted text-[17px] sm:text-[19px] min-[1000px]:text-[19px] xl:text-[19.46px] 2xl:text-[22.82px] min-[1263px]:text-[24px]"><h1 class="m-0 inline [font-size:inherit] [line-height:inherit] [letter-spacing:inherit] font-medium text-ink">postcss-autofluid makes responsive styles fluid, with no&nbsp;code changes.</h1> Keep writing <code class="font-mono text-[0.8em] whitespace-nowrap text-ink"><span class="rounded-[4px] bg-ed-bp-bg px-1 py-px text-ed-bp">text-2xl</span> <span class="rounded-[4px] bg-ed-bp-bg px-1 py-px text-ed-bp">md:text-4xl</span></code> or&nbsp;regular CSS, with no new syntax and no config. Whenever two&nbsp;breakpoints set&nbsp;a&nbsp;value, the&nbsp;value grows smoothly between them. Browsers that don’t&nbsp;support <a class="font-medium text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function" target="_blank" rel="noopener">CSS&nbsp;@functions</a> stay as&nbsp;they are.</div>
         </div>
-        <div class="mt-6 flex max-w-[906px] flex-wrap gap-2 xl:mt-[2px]! xl:mr-1 xl:max-w-none xl:flex-col xl:flex-nowrap">
+        <div class="flex max-w-[906px] flex-wrap gap-2 xl:mt-[2px] xl:mr-1 xl:max-w-none xl:flex-col xl:flex-nowrap">
           <div class="flex min-w-0 flex-[1_1_380px] items-center gap-2 rounded-xl border border-line bg-surface py-1.5 pr-1.5 pl-[18px] xl:w-full xl:flex-none">
             <code class="min-w-0 flex-1 overflow-x-auto font-mono text-[11.75px] whitespace-nowrap text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:overflow-hidden xl:text-ellipsis"><span class="text-muted select-none">$ </span>npm install -D postcss-autofluid</code>
             <button type="button" class="min-w-[92px] flex-none cursor-pointer rounded-[7px] border-0 bg-btn px-3.5 py-[11.5px] [font:500_13px/1_var(--sans)] text-btn-ink hover:opacity-[.88] motion-safe:[transition:opacity_.15s] xl:min-w-[78px]" aria-label="Copy install command" data-copy="npm install -D postcss-autofluid">Copy</button>
@@ -49,7 +50,6 @@
             <button type="button" class="min-w-[92px] flex-none cursor-pointer rounded-[7px] border-0 bg-btn px-3.5 py-[11.5px] [font:500_13px/1_var(--sans)] text-btn-ink hover:opacity-[.88] motion-safe:[transition:opacity_.15s] xl:min-w-[78px]" aria-label="Copy prompt for your coding agent" data-copy="Add postcss-autofluid to this project. Install it as a dev dependency with npm install -D postcss-autofluid, then add &#39;postcss-autofluid&#39;: {} to the plugins in postcss.config.js, after Tailwind. If the project uses @tailwindcss/vite, create postcss.config.js with just this plugin. Don&#39;t change any markup or classes.">Copy</button>
           </div>
         </div>
-        <div class="h-10 xl:col-span-full"></div>
       </div>
     </div>
   </section>
@@ -59,9 +59,10 @@
       <!-- Keeps the window off the frame lines, following the old clamp(16px, 2.5vw, 32px) on the left;
            the right side already leaves 22px for the grabber. -->
       <div class="flex flex-col gap-6 py-10 pl-4 md:pl-4 lg:pl-[20.525px] xl:pl-[25.6px] 2xl:pl-[30.025px] min-[1280px]:pl-8 pr-0 md:pr-0 lg:pr-[4.525px] xl:pr-[9.6px] 2xl:pr-[14.025px] min-[1280px]:pr-4">
-        <div class="relative grid min-w-0" id="stage">
-          <!-- The editor sits behind the floating demo window, offset down and to the right; below lg it moves under it. -->
-          <figure class="z-0 m-0 min-w-0 self-start justify-self-end overflow-hidden rounded-[14px] border border-ed-border bg-ed-bg shadow-[0_24px_48px_-28px_rgba(0,0,0,.25)] [--color-primary-hover:var(--ed-sb-hover)] [--color-primary:var(--ed-sb)] [grid-area:2/1] w-full mt-4 mb-0 lg:[grid-area:1/1] lg:w-[min(780px,calc(100%-360px))] lg:mt-[72px]! lg:mb-8!" aria-label="The markup behind the demo">
+        <div class="relative grid min-w-0 gap-y-4" id="stage">
+          <!-- The editor sits behind the floating demo window, offset down and to the right. Below lg it moves under it,
+               in a second grid row, and the row gap spaces them; from lg there is one row and the gap is unused. -->
+          <div role="figure" class="z-0 min-w-0 self-start justify-self-end overflow-hidden rounded-[14px] border border-ed-border bg-ed-bg shadow-[0_24px_48px_-28px_rgba(0,0,0,.25)] [--color-primary-hover:var(--ed-sb-hover)] [--color-primary:var(--ed-sb)] [grid-area:2/1] w-full lg:[grid-area:1/1] lg:w-[min(780px,calc(100%-360px))] lg:mt-[72px] lg:mb-8" aria-label="The markup behind the demo">
             <div class="flex items-center gap-3.5 border-b border-ed-border bg-ed-bar px-3.5 py-2.5">
               <div class="flex flex-none gap-1.5" aria-hidden="true"><i class="block size-2.5 rounded-full bg-ed-lights"></i><i class="block size-2.5 rounded-full bg-ed-lights"></i><i class="block size-2.5 rounded-full bg-ed-lights"></i></div>
               <div class="ml-auto flex gap-1" role="tablist" aria-label="Files">
@@ -100,7 +101,7 @@
 &lt;/main&gt;</code></pre>
             <div class="hidden md:flex md:justify-end md:border-y md:border-ed-border md:bg-ed-bar md:px-3.5 md:py-2" aria-hidden="true"><span class="cursor-default rounded-md px-2.5 py-[7px] [font:500_11.5px/1_var(--mono)] bg-ed-tab-on-bg text-ed-tab-on">build.css</span></div>
             <pre class="ed-code m-0 max-h-[400px] overflow-auto overscroll-contain px-0 pt-[18px] pb-[22px] font-mono text-[11px] sm:text-[11.75px] leading-[1.75] text-ed-code [tab-size:2] md:h-[280px] md:max-h-none" id="pane-css" role="tabpanel" aria-labelledby="tab-css"><code class="inline-block min-w-full [font:inherit]"><span class="ln">/* Tailwind's output for the h1 and main, unchanged */</span><span class="ln">.p-5 { padding: calc(var(--spacing) * 5) }</span><span class="ln">.text-\[32px\] { font-size: 32px }</span><span class="ln">@media (width &gt;= 48rem) {</span><span class="ln">  .md\:text-\[48px\] { font-size: 48px }</span><span class="ln">}</span><span class="ln">@media (width &gt;= 64rem) {</span><span class="ln">  .lg\:p-14 { padding: calc(var(--spacing) * 14) }</span><span class="ln">}</span><span class="ln">@media (width &gt;= 80rem) {</span><span class="ln">  .xl\:text-\[72px\] { font-size: 72px }</span><span class="ln">}</span><span class="ln"> </span><span class="ln add">/* Appended by postcss-autofluid */</span><span class="ln add">@supports (top: --fl()) {</span><span class="ln add">  @function --fl(--v0, --v48rem, --v64rem, --v80rem) { /* one shared interpolator */ }</span><span class="ln add"> </span><span class="ln add">  @function --fl-font-size() {</span><span class="ln add">    result: --fl(var(--fl-font-size-0), var(--fl-font-size-48rem), var(--fl-font-size-80rem));</span><span class="ln add">  }</span><span class="ln add">  @function --fl-padding() {</span><span class="ln add">    result: --fl(var(--fl-padding-0), var(--fl-padding-64rem));</span><span class="ln add">  }</span><span class="ln add"> </span><span class="ln add">  @layer utilities {</span><span class="ln add">    .p-5 { --fl-padding-0: calc(var(--spacing) * 5); padding: --fl-padding() }</span><span class="ln add">    .lg\:p-14 { --fl-padding-64rem: calc(var(--spacing) * 14) }</span><span class="ln add">    .text-\[32px\] { --fl-font-size-0: 32px; font-size: --fl-font-size() }</span><span class="ln add">    .md\:text-\[48px\] { --fl-font-size-48rem: 48px }</span><span class="ln add">    .xl\:text-\[72px\] { --fl-font-size-80rem: 72px }</span><span class="ln add"> </span><span class="ln add">    @media (width &gt;= 48rem) {</span><span class="ln add">      .md\:text-\[48px\] { font-size: --fl-font-size() }</span><span class="ln add">    }</span><span class="ln add">    @media (width &gt;= 64rem) {</span><span class="ln add">      .lg\:p-14 { padding: --fl-padding() }</span><span class="ln add">    }</span><span class="ln add">    @media (width &gt;= 80rem) {</span><span class="ln add">      .xl\:text-\[72px\] { font-size: --fl-font-size() }</span><span class="ln add">    }</span><span class="ln add">  }</span><span class="ln add">}</span></code></pre>
-          </figure>
+          </div>
           <div class="relative z-[1] hidden w-full self-start justify-self-start overflow-hidden rounded-[14px] border border-line bg-surface shadow-[0_1px_2px_rgba(0,0,0,.06),0_28px_60px_-24px_rgba(0,0,0,.35)] [grid-area:1/1] md:block" id="win">
             <div class="flex items-center gap-3 border-b border-line px-3.5 py-2.5">
               <div class="flex flex-none gap-1.5" aria-hidden="true"><i class="block size-2.5 rounded-full bg-line"></i><i class="block size-2.5 rounded-full bg-line"></i><i class="block size-2.5 rounded-full bg-line"></i></div>
