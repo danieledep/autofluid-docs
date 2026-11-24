@@ -14,9 +14,13 @@
 <!-- Layout: one centered column framed by hairlines that run edge to edge; rows are full-width bands.
      Every responsive size below is plain responsive Tailwind; postcss-autofluid makes it fluid.
      A breakpoint value marked ! (like lg:px-40!) is a layout switch and keeps stepping. -->
-<div class="page relative min-h-full overflow-x-clip before:pointer-events-none before:absolute before:inset-0 before:mx-auto before:w-[min(var(--col),calc(100%-2*var(--gutter)))] before:border-x before:border-line before:content-['']">
+<div class="page relative min-h-full overflow-x-clip">
+  <!-- The two frame lines, 12px from the screen edge at 320px and 16px from 1201px, 1136px apart at most.
+       Every band's column (max-w-1160 px-12 → max-w-1168 px-16) moves with them, so its content box
+       always starts on the lines. -->
+  <div class="pointer-events-none absolute inset-y-0 inset-x-12 mx-auto max-w-1136 border-x border-line 2xl:inset-x-16" aria-hidden="true"></div>
   <header class="relative border-b border-line">
-    <div class="wrap flex h-56 items-center justify-between gap-16">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16 flex h-56 items-center justify-between gap-16">
       <div class="flex w-full items-center justify-between gap-16 px-4">
         <a class="flex items-center gap-10 text-[15px] font-semibold tracking-[-0.01em] no-underline [transition:opacity_.15s] hover:opacity-70" href="https://github.com/danieledep/postcss-autofluid" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -28,12 +32,12 @@
   </header>
 
   <!-- The spacer follows the old clamp(64px, 12vw, 180px): flat to 534px, then 12vw up to 1500px. -->
-  <section class="relative border-b border-line"><div class="wrap"><div class="flex items-center h-64 min-[534px]:h-64 sm:h-67.25 md:h-77 lg:h-98.5 xl:h-123 2xl:h-144 min-[1500px]:h-180">
+  <section class="relative border-b border-line"><div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16"><div class="flex items-center h-64 min-[534px]:h-64 sm:h-67.25 md:h-77 lg:h-98.5 xl:h-123 2xl:h-144 min-[1500px]:h-180">
     <div class="mx-4 mb-8 inline-flex items-center gap-8 self-end rounded-full bg-no-bg py-4 pr-12 pl-8 text-[13px] leading-16 font-medium text-no-ink fluid-ok:hidden"><span class="size-6 flex-none rounded-full bg-no-mark"></span><span>Fluid styles not supported in this browser</span></div>
   </div></div></section>
 
   <section class="relative border-b border-line">
-    <div class="wrap">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
       <!-- One column with a row gap, two columns from xl. The top padding changes with that switch, so it steps (!). -->
       <div class="grid grid-cols-1 gap-y-24 px-4 pt-28 pb-40 xl:grid-cols-[minmax(0,1fr)_442px] xl:items-start xl:gap-x-48 xl:pt-2!">
         <div>
@@ -55,7 +59,7 @@
   </section>
 
   <section class="relative border-b border-line">
-    <div class="wrap">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
       <!-- Below lg only the editor shows, 4px from the frame lines like the rest of the page. From lg the stage's
            margins keep the demo window off the frame lines, following the old clamp(16px, 2.5vw, 32px) on the left
            and leaving 22px on the right for the grabber; they have no base value, so they start at lg. -->
@@ -131,7 +135,7 @@
   </section>
 
   <section class="relative border-b border-line">
-    <div class="wrap">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
       <div class="px-4 py-40 text-[14px] leading-[1.5] text-muted">
         <div class="flex flex-col gap-40">
           <div>
@@ -152,7 +156,7 @@
   </section>
 
   <section class="relative border-b border-line">
-    <div class="wrap">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
       <div class="px-4 py-40 text-[14px] leading-[1.5] text-muted">
         <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-8">Options</h2>
         <p class="mx-0 mt-0 mb-24 max-w-[64ch] text-[15px] leading-[1.5] text-pretty text-muted">All optional. The defaults already cover type and spacing, so most projects don&rsquo;t need these. Every option is explained in the <a class="text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://github.com/danieledep/postcss-autofluid#options" target="_blank" rel="noopener">README.md</a>.</p>
@@ -176,7 +180,7 @@ export default {
   </section>
 
   <section class="relative border-b border-line">
-    <div class="wrap">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
       <div class="border-b border-line px-4 pt-40 pb-16">
         <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-0">Setup</h2>
         <div class="setup-tabs mt-16 inline-flex gap-4 rounded-[10px] border border-line bg-surface p-4 lg:hidden" role="tablist" aria-label="Setup">
@@ -219,7 +223,7 @@ module.exports = {
   </section>
 
   <footer>
-    <div class="wrap flex h-56 items-center justify-between gap-16 text-[13px] text-muted max-sm:h-auto max-sm:flex-col max-sm:items-start max-sm:py-24">
+    <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16 flex h-56 items-center justify-between gap-16 text-[13px] text-muted max-sm:h-auto max-sm:flex-col max-sm:items-start max-sm:py-24">
       <div class="flex w-full flex-wrap items-center justify-between gap-16">
         <span>MIT License · A PostCSS plugin · Not affiliated with Tailwind Labs Inc.</span>
         <nav class="flex gap-24" aria-label="Links">
