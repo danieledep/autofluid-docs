@@ -150,8 +150,7 @@ for (const btn of document.querySelectorAll('button[data-copy]')) {
     e.preventDefault();
   });
 
-  // The grabber sits outside the window; leave it room inside the column.
-  const fit = () => { stage.style.marginRight = '22px'; render(); };
-  new ResizeObserver(fit).observe(stage.parentElement);
-  fit();
+  // The stage's right margin (in index.html) leaves the grabber room inside the column.
+  new ResizeObserver(render).observe(stage.parentElement);
+  render();
 })();
