@@ -1,5 +1,5 @@
 {
-  "name": "postcss-autofluid-site",
+  "name": "autofluid-site",
   "private": true,
   "type": "module",
   "scripts": {
