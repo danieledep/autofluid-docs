@@ -156,6 +156,41 @@
   .snippet .add::before { content: "+"; position: absolute; left: 5px; color: var(--add-mark); user-select: none; }
 }
 
+/* Micro-interactions. Each one has a calmer form under prefers-reduced-motion. */
+@layer components {
+  /* Copy buttons: "Copy" fades out and a check pops in and draws itself in its place. The check
+     is laid over the button instead of sizing it, so the button keeps the width "Copy" gives it. */
+  .copy-btn { position: relative; display: inline-grid; place-items: center; }
+  .copy-a, .copy-b { grid-area: 1 / 1; display: inline-flex; align-items: center; white-space: nowrap; transition: opacity .18s ease; }
+  .copy-b { position: absolute; grid-area: auto; inset: 0; justify-content: center; opacity: 0; }
+  .copy-btn[data-state] .copy-a { opacity: 0; }
+  .copy-btn[data-state] .copy-b { opacity: 1; }
+  /* "Press Ctrl+C" needs room, so it sizes the button like the old label did. */
+  .copy-btn[data-state="manual"] .copy-b { position: static; grid-area: 1 / 1; }
+  .copy-btn[data-state="manual"] .copy-check, .copy-btn:not([data-state="manual"]) .copy-msg { display: none; }
+  .copy-check {
+    flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    transform: scale(.6); transition: transform 0s .2s;
+  }
+  .copy-btn[data-state="copied"] .copy-check { transform: none; transition: transform .38s cubic-bezier(.3, 1.6, .5, 1); }
+  /* The stroke resets only after the check has faded, so it doesn't vanish on the way out. */
+  .copy-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .2s; }
+  .copy-btn[data-state="copied"] .copy-check path { stroke-dashoffset: 0; transition: stroke-dashoffset .3s cubic-bezier(.65, 0, .35, 1) .06s; }
+
+  /* Setup tabs: the active marker slides and stretches between options. */
+  .seg-mark {
+    position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--w, 0);
+    transform: translateX(var(--x, 0)); border-radius: 7px; background: var(--btn); pointer-events: none;
+  }
+  .setup-tabs:not([data-slide]) .seg-mark { display: none; }
+  .seg-mark.ready { transition: transform .38s cubic-bezier(.22, 1, .36, 1), width .38s cubic-bezier(.22, 1, .36, 1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy-check, .copy-check path { transform: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
+    .seg-mark.ready { transition: none; }
+  }
+}
+
 /* The browser probe postcss-autofluid uses is `top: --fl()`, and a stylesheet that already
    has it is taken for the plugin's own output and skipped. Any other dashed function asks
    the same question. */
