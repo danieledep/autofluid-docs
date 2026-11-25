@@ -158,33 +158,24 @@
 
 /* Micro-interactions. Each one has a calmer form under prefers-reduced-motion. */
 @layer components {
-  /* Copy buttons: "Copy" rolls up and out of the button while a check and "Copied" roll in
-     from below; the check draws itself once it lands. "Copied" is laid over the button instead of
-     sizing it, so the button keeps the width "Copy" gives it. */
-  .copy-btn { position: relative; display: inline-grid; place-items: center; overflow: hidden; }
-  .copy-a, .copy-b {
-    grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-    transition: transform .42s cubic-bezier(.3, 1.3, .5, 1), opacity .24s ease, filter .24s ease;
-  }
-  .copy-b { position: absolute; grid-area: auto; inset: 0; justify-content: center; transform: translateY(210%); opacity: 0; filter: blur(2px); }
-  /* "Press Ctrl+C" may need more room, so it sizes the button like the old label did. */
+  /* Copy buttons: "Copy" fades out and a check pops in and draws itself in its place. The check
+     is laid over the button instead of sizing it, so the button keeps the width "Copy" gives it. */
+  .copy-btn { position: relative; display: inline-grid; place-items: center; }
+  .copy-a, .copy-b { grid-area: 1 / 1; display: inline-flex; align-items: center; white-space: nowrap; transition: opacity .18s ease; }
+  .copy-b { position: absolute; grid-area: auto; inset: 0; justify-content: center; opacity: 0; }
+  .copy-btn[data-state] .copy-a { opacity: 0; }
+  .copy-btn[data-state] .copy-b { opacity: 1; }
+  /* "Press Ctrl+C" needs room, so it sizes the button like the old label did. */
   .copy-btn[data-state="manual"] .copy-b { position: static; grid-area: 1 / 1; }
-  .copy-btn[data-state] .copy-a { transform: translateY(-210%); opacity: 0; filter: blur(2px); }
-  .copy-btn[data-state] .copy-b { transform: none; opacity: 1; filter: none; }
-  .copy-check { flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-  /* Resets only after the label has rolled away, so the check doesn't vanish on the way out. */
-  .copy-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .45s; }
-  .copy-btn[data-state="copied"] .copy-check path { stroke-dashoffset: 0; transition: stroke-dashoffset .32s cubic-bezier(.65, 0, .35, 1) .16s; }
-  .copy-btn[data-state="manual"] .copy-check { display: none; }
-
-  /* The copied text: a green "added" band, the same one the diffs use, sweeps across it
-     left to right, holds, then fades. */
-  .copy-flash { position: relative; isolation: isolate; }
-  .copy-flash::before {
-    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4px;
-    background: var(--add-bg); transform-origin: left; pointer-events: none;
-    animation: copy-sweep 1.5s both;
+  .copy-btn[data-state="manual"] .copy-check, .copy-btn:not([data-state="manual"]) .copy-msg { display: none; }
+  .copy-check {
+    flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    transform: scale(.6); transition: transform 0s .2s;
   }
+  .copy-btn[data-state="copied"] .copy-check { transform: none; transition: transform .38s cubic-bezier(.3, 1.6, .5, 1); }
+  /* The stroke resets only after the check has faded, so it doesn't vanish on the way out. */
+  .copy-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .2s; }
+  .copy-btn[data-state="copied"] .copy-check path { stroke-dashoffset: 0; transition: stroke-dashoffset .3s cubic-bezier(.65, 0, .35, 1) .06s; }
 
   /* Setup tabs: the active marker slides and stretches between options. */
   .seg-mark {
@@ -195,22 +186,9 @@
   .seg-mark.ready { transition: transform .38s cubic-bezier(.22, 1, .36, 1), width .38s cubic-bezier(.22, 1, .36, 1); }
 
   @media (prefers-reduced-motion: reduce) {
-    .copy-a, .copy-b { transition: opacity .15s ease; transform: none !important; filter: none !important; }
-    .copy-check path { stroke-dashoffset: 0 !important; transition: none !important; }
-    .copy-flash::before { animation-name: copy-fade; }
+    .copy-check, .copy-check path { transform: none !important; stroke-dashoffset: 0 !important; transition: none !important; }
     .seg-mark.ready { transition: none; }
   }
-}
-
-@keyframes copy-sweep {
-  0%   { transform: scaleX(0); opacity: 1; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
-  28%  { transform: scaleX(1); opacity: 1; }
-  60%  { transform: scaleX(1); opacity: 1; animation-timing-function: ease-out; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-@keyframes copy-fade {
-  0%, 60% { opacity: 1; }
-  100% { opacity: 0; }
 }
 
 /* The browser probe postcss-autofluid uses is `top: --fl()`, and a stylesheet that already

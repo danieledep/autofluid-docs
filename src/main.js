@@ -23,8 +23,7 @@
   });
 })();
 
-// Copy buttons. The label rolls up to a check that draws itself, and the copied text gets a
-// short highlight sweep, so you can see what went to the clipboard.
+// Copy buttons: "Copy" gives way to a check that draws itself.
 (() => {
   const status = document.getElementById('copy-status');
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -36,11 +35,8 @@
       clearTimeout(timer);
       msg.textContent = text;
       btn.dataset.state = state;
-      // Restart the sweep on a quick second click.
-      code.classList.remove('copy-flash'); void code.offsetWidth;
-      if (state === 'copied') code.classList.add('copy-flash');
       status.textContent = state === 'copied' ? 'Copied to clipboard' : '';
-      timer = setTimeout(() => { delete btn.dataset.state; code.classList.remove('copy-flash'); }, ms);
+      timer = setTimeout(() => { delete btn.dataset.state; }, ms);
     };
     const fallback = () => {
       const r = document.createRange();
@@ -49,7 +45,7 @@
       show('manual', mac ? 'Press ⌘C' : 'Press Ctrl+C', 2000);
     };
     btn.addEventListener('click', () => {
-      try { navigator.clipboard.writeText(btn.dataset.copy).then(() => show('copied', 'Copied', 1600), fallback); } catch (e) { fallback(); }
+      try { navigator.clipboard.writeText(btn.dataset.copy).then(() => show('copied', '', 1600), fallback); } catch (e) { fallback(); }
     });
   }
 })();
