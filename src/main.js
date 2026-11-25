@@ -54,10 +54,10 @@ for (const btn of document.querySelectorAll('button[data-copy]')) {
   });
 })();
 
-// Resizable window demo. The window stands in for a viewport from 390px to 1280px wide;
+// Resizable window demo. The window stands in for a viewport from 390px to 920px wide;
 // everything inside is drawn at the real computed value, scaled to the window's on-screen size.
 (() => {
-  const VMIN = 390, VMAX = 1280, VCAP = 920, ANCHOR = 320; // VCAP: widest the window can be dragged
+  const VMIN = 390, VCAP = 920, ANCHOR = 320; // VCAP: widest the window can be dragged
   // Tailwind values in px, keyed by breakpoint min-width (0 = unprefixed; the plugin anchors it at 320px).
   const props = {
     h:     { 0: 32, 768: 48, 1280: 72 },   // text-[32px] md:text-[48px] xl:text-[72px]
@@ -95,11 +95,11 @@ for (const btn of document.querySelectorAll('button[data-copy]')) {
   let mode = 'fluid', v = VMIN;
 
   const maxPx = () => stage.clientWidth;
-  // One fixed zoom for the whole range: the 1280px (xl) viewport fills the stage, and every
-  // narrower viewport is drawn at that same zoom, so sizes compare honestly across widths.
-  // On a phone that zoom would be tiny, so it never drops below 0.45; the range then
-  // stops where the window fills the stage (about 790px on a 390px phone).
-  const zoom = () => Math.max((maxPx() - 2) / VMAX, 0.45);
+  // One fixed zoom for the full range, so you can compare sizes across widths. On a wide stage it is
+  // ZMAX: a 1280px viewport fills the widest stage (1066px). On a narrow stage, the widest window
+  // (VCAP) fills the stage instead, so no space stays empty. The zoom does not go below 0.45.
+  const ZMAX = (1066 - 2) / 1280;
+  const zoom = () => Math.max(Math.min((maxPx() - 2) / VCAP, ZMAX), 0.45);
   const vMax = () => Math.max(VMIN, Math.min(VCAP, Math.floor((maxPx() - 2) / zoom())));
   const pxFor = (vw) => vw * zoom() + 2;
   const vFor = (x) => (x - 2) / zoom();

@@ -61,8 +61,7 @@
 
   <section class="relative border-b border-line">
     <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
-      <!-- One column with a row gap, two columns from xl. The top padding changes with that switch, so it steps (!). -->
-      <div class="grid grid-cols-1 gap-y-24 px-4 pt-28 pb-40 xl:grid-cols-[minmax(0,1fr)_442px] xl:items-start xl:gap-x-48 xl:pt-2!">
+      <div class="grid grid-cols-1 gap-y-24 px-4 pt-2 pb-24 xl:grid-cols-[minmax(0,1fr)_442px] xl:items-start xl:gap-x-48 xl:pb-40">
         <div>
           <!-- Lead size follows the old clamp(19px, 1.9vw, 24px), 17px on phones. -->
           <div class="m-0 max-w-816 leading-[1.5] tracking-[-0.01em] text-pretty text-muted text-[17px] sm:text-[19px] min-[1000px]:text-[19px] xl:text-[19.46px] 2xl:text-[22.82px] min-[1263px]:text-[24px]"><h1 class="m-0 inline [font-size:inherit] [line-height:inherit] [letter-spacing:inherit] font-medium text-ink">postcss-autofluid makes responsive styles fluid, with no&nbsp;code changes.</h1> Keep writing <code class="font-mono text-[0.8em] whitespace-nowrap text-ink"><span class="rounded-[4px] bg-ed-bp-bg px-4 py-1 text-ed-bp">text-2xl</span> <span class="rounded-[4px] bg-ed-bp-bg px-4 py-1 text-ed-bp">md:text-4xl</span></code> or&nbsp;regular CSS, with no new syntax and no config. Whenever two&nbsp;breakpoints set&nbsp;a&nbsp;value, the&nbsp;value grows smoothly between them. Browsers that don’t&nbsp;support <a class="font-medium text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function" target="_blank" rel="noopener">CSS&nbsp;@functions</a> stay as&nbsp;they are.</div>
@@ -86,7 +85,7 @@
       <!-- Below lg only the editor shows, 4px from the frame lines like the rest of the page. From lg the stage's
            margins keep the demo window off the frame lines, following the old clamp(16px, 2.5vw, 32px) on the left
            and leaving 22px on the right for the grabber; they have no base value, so they start at lg. -->
-      <div class="px-4 py-40">
+      <div class="px-4 py-24 xl:py-40">
         <div class="relative grid min-w-0 lg:ml-16.5 xl:ml-21.5 2xl:ml-26 min-[1280px]:ml-28 lg:mr-22.5 xl:mr-27.5 2xl:mr-32 min-[1280px]:mr-34" id="stage">
           <!-- The editor sits behind the floating demo window, offset down and to the right. -->
           <div role="figure" class="z-0 min-w-0 self-start justify-self-end overflow-hidden rounded-[14px] border border-ed-border bg-ed-bg shadow-[0_24px_48px_-28px_rgba(0,0,0,.25)] [--color-primary-hover:var(--ed-sb-hover)] [--color-primary:var(--ed-sb)] [grid-area:1/1] w-full lg:w-[min(780px,calc(100%-360px))] lg:mt-72 lg:mb-32" aria-label="The markup behind the demo">
@@ -159,19 +158,19 @@
 
   <section class="relative border-b border-line">
     <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
-      <div class="px-4 py-40 text-[14px] leading-[1.5] text-muted">
-        <div class="flex flex-col gap-40">
+      <div class="px-4 py-24 xl:py-40 text-[14px] leading-[1.5] text-muted">
+        <div class="flex flex-col gap-24 xl:gap-40">
           <div>
             <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">What becomes fluid</h2>
-            <p class="mx-0 mt-16 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Type and spacing in <code class="chip align-[.08em] text-[.78em]">px</code>, <code class="chip align-[.08em] text-[.78em]">rem</code> and <code class="chip align-[.08em] text-[.78em]">em</code>: margins, paddings, gaps and insets, <code class="chip align-[.08em] text-[.78em]">font-size</code>, <code class="chip align-[.08em] text-[.78em]">line-height</code>, <code class="chip align-[.08em] text-[.78em]">letter-spacing</code>, widths and heights, border radii. The fluid layer adds about 15% more CSS after compression.</p>
+            <p class="mx-0 mt-10 mb-0 xl:mt-16 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Type and spacing in <code class="chip align-[.08em] text-[.78em]">px</code>, <code class="chip align-[.08em] text-[.78em]">rem</code> and <code class="chip align-[.08em] text-[.78em]">em</code>: margins, paddings, gaps and insets, <code class="chip align-[.08em] text-[.78em]">font-size</code>, <code class="chip align-[.08em] text-[.78em]">line-height</code>, <code class="chip align-[.08em] text-[.78em]">letter-spacing</code>, widths and heights, border radii. The fluid layer adds about 15% more CSS after compression.</p>
           </div>
-          <div class="border-t border-line pt-40 pb-0 -mx-4 px-4">
+          <div class="border-t border-line pt-24 pb-0 xl:pt-40 -mx-4 px-4">
             <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">What doesn&rsquo;t become fluid</h2>
-            <p class="mx-0 mt-16 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Percentages, viewport units, transforms, opacity and border widths.<br class="hidden lg:inline"> Their responsive values are usually a switch between states, and a curve would break&nbsp;it. Each group can be opted in. To keep a single value stepped, mark it important, like <code class="chip align-[.08em] text-[.78em]">md:mt-8!</code>, or list the whole property in <code class="chip align-[.08em] text-[.78em]">exclude</code>.</p>
+            <p class="mx-0 mt-10 mb-0 xl:mt-16 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Percentages, viewport units, transforms, opacity and border widths.<br class="hidden lg:inline"> Their responsive values are usually a switch between states, and a curve would break&nbsp;it. Each group can be opted in. To keep a single value stepped, mark it important, like <code class="chip align-[.08em] text-[.78em]">md:mt-8!</code>, or list the whole property in <code class="chip align-[.08em] text-[.78em]">exclude</code>.</p>
           </div>
-          <div class="border-t border-line pt-40 pb-0 -mx-4 px-4">
+          <div class="border-t border-line pt-24 pb-0 xl:pt-40 -mx-4 px-4">
             <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] max-w-[32ch] text-balance">Nothing breaks</h2>
-            <p class="mx-0 mt-16 mb-0 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Everything the plugin generates sits behind <code class="chip align-[.08em] text-[.78em]">@supports</code>. <a class="text-inherit decoration-1 underline-offset-3 hover:text-ink" href="https://caniuse.com/mdn-css_at-rules_function" target="_blank" rel="noopener">Chromium 139+</a> gets fluid sizing. Unsupported browsers get your original styles, untouched.</p>
+            <p class="mx-0 mt-10 mb-0 xl:mt-16 max-w-[64ch] leading-[1.5] tracking-[-0.005em] text-pretty text-muted [hanging-punctuation:first] lg:text-balance text-[16px] min-[1067px]:text-[16px] 2xl:text-[18.015px] min-[1267px]:text-[19px]">Everything the plugin generates sits behind <code class="chip align-[.08em] text-[.78em]">@supports</code>. <a class="text-inherit decoration-1 underline-offset-3 hover:text-ink" href="https://caniuse.com/mdn-css_at-rules_function" target="_blank" rel="noopener">Chromium 139+</a> gets fluid sizing. Unsupported browsers get your original styles, untouched.</p>
           </div>
         </div>
       </div>
@@ -180,8 +179,8 @@
 
   <section class="relative border-b border-line">
     <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
-      <div class="px-4 py-40 text-[14px] leading-[1.5] text-muted">
-        <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-8">Options</h2>
+      <div class="px-4 py-24 xl:py-40 text-[14px] leading-[1.5] text-muted">
+        <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-6 xl:mb-8">Options</h2>
         <p class="mx-0 mt-0 mb-24 max-w-[64ch] text-[15px] leading-[1.5] text-pretty text-muted">All optional. The defaults already cover type and spacing, so most projects don&rsquo;t need these. Every option is explained in the <a class="text-inherit decoration-1 underline-offset-3 [transition:color_.15s] hover:text-ink" href="https://github.com/danieledep/postcss-autofluid#options" target="_blank" rel="noopener">README.md</a>.</p>
         <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-24 py-20"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
 export default {
@@ -204,7 +203,7 @@ export default {
 
   <section class="relative border-b border-line">
     <div class="mx-auto max-w-1160 px-12 2xl:max-w-1168 2xl:px-16">
-      <div class="border-b border-line px-4 pt-40 pb-16">
+      <div class="border-b border-line px-4 pt-24 pb-12 xl:pt-40 xl:pb-16">
         <h2 class="m-0 p-0 font-medium leading-[1.3] tracking-[-0.01em] text-ink text-[20px] min-[1053px]:text-[20px] 2xl:text-[22.82px] min-[1263px]:text-[24px] mb-0">Setup</h2>
         <div class="setup-tabs mt-16 inline-flex gap-4 rounded-[10px] border border-line bg-surface p-4 lg:hidden" role="tablist" aria-label="Setup">
           <button type="button" class="cursor-pointer rounded-[7px] border-0 bg-transparent px-12 py-8 [font:500_13px/16px_var(--sans)] text-muted aria-selected:bg-btn aria-selected:text-btn-ink" role="tab" aria-selected="true" data-tab="0">Vite</button>
@@ -214,7 +213,7 @@ export default {
       </div>
       <!-- One note at a time below lg, picked by the tabs; three columns from lg. -->
       <div class="setup group grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_1fr]" data-active="0">
-        <div class="grid min-w-0 gap-y-16 py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pr-40! max-lg:group-data-[active=1]:hidden max-lg:group-data-[active=2]:hidden">
+        <div class="grid min-w-0 gap-y-16 py-24 xl:py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pr-20 xl:pr-40 max-lg:group-data-[active=1]:hidden max-lg:group-data-[active=2]:hidden">
           <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">Vite.</h3> <p class="inline m-0">Keep <code class="chip text-[12px]">@tailwindcss/vite</code> and add a <code class="chip text-[12px]">postcss.config.js</code> with the plugin. Don’t switch the CSS transformer to Lightning&nbsp;CSS.</p></div>
           <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
 <span class="cm">// vite.config.js keeps tailwindcss()</span>
@@ -223,7 +222,7 @@ export default {
 <span class="add">    'postcss-autofluid': {},</span>  },
 }</code></pre>
         </div>
-        <div class="grid min-w-0 gap-y-16 py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:px-40! lg:border-l lg:border-line max-lg:group-data-[active=0]:hidden max-lg:group-data-[active=2]:hidden">
+        <div class="grid min-w-0 gap-y-16 py-24 xl:py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:px-20 xl:px-40 lg:border-l lg:border-line max-lg:group-data-[active=0]:hidden max-lg:group-data-[active=2]:hidden">
           <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">PostCSS.</h3> <p class="inline m-0">List it after <code class="chip text-[12px]">@tailwindcss/postcss</code>, because it reads Tailwind’s output. Works with the defaults.</p></div>
           <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
 export default {
@@ -232,7 +231,7 @@ export default {
 <span class="add">    'postcss-autofluid': {},</span>  },
 }</code></pre>
         </div>
-        <div class="grid min-w-0 gap-y-16 py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pl-40! lg:border-l lg:border-line max-lg:group-data-[active=0]:hidden max-lg:group-data-[active=1]:hidden">
+        <div class="grid min-w-0 gap-y-16 py-24 xl:py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pl-20 xl:pl-40 lg:border-l lg:border-line max-lg:group-data-[active=0]:hidden max-lg:group-data-[active=1]:hidden">
           <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">CommonJS.</h3> <p class="inline m-0">For <code class="chip text-[12px]">postcss-loader</code> in Webpack, Laravel Mix and Gulp. Same rule: after Tailwind.</p></div>
           <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
 module.exports = {
