@@ -1,8 +1,8 @@
-# postcss-autofluid-site
+# autofluid-site
 
 Landing page for [postcss-autofluid](https://github.com/danieledep/postcss-autofluid), built with Vite and Tailwind CSS 4 and made fluid by postcss-autofluid itself, installed from npm.
 
-Live at https://danieledep.github.io/postcss-autofluid-site/
+Live at https://danieledep.github.io/autofluid-site/
 
 ## How the styles work
 
@@ -18,13 +18,13 @@ Live at https://danieledep.github.io/postcss-autofluid-site/
 npm install
 npm run dev       # local server with hot reload
 npm run build     # production build in dist/
-npm run preview   # serve dist/ at /postcss-autofluid-site/
+npm run preview   # serve dist/ at /autofluid-site/
 ```
 
 `NO_FLUID=1 npm run build` builds plain Tailwind without the plugin, which is handy for comparing.
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/pages.yml`, which installs, runs `npm run build` and deploys `dist/` to GitHub Pages. Vite's `base` is `/postcss-autofluid-site/` to match the Pages subpath; change it in `vite.config.js` for a custom domain.
+Every push to `main` runs `.github/workflows/pages.yml`, which installs, runs `npm run build` and deploys `dist/` to GitHub Pages. Vite's `base` is `/autofluid-site/` to match the Pages subpath; change it in `vite.config.js` for a custom domain.
 
 Pages must use **GitHub Actions** as its source (Settings → Pages → Build and deployment → Source).
