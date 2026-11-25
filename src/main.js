@@ -1,26 +1,58 @@
 // Page behavior: setup tabs, copy buttons, editor tabs and the resizable demo window.
-// Setup tabs (below lg): show one note at a time.
-document.querySelectorAll('.setup-tabs button').forEach(b => b.addEventListener('click', () => {
-  const notes = document.querySelector('.setup');
-  notes.dataset.active = b.dataset.tab;
-  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-}));
+// Setup tabs (below lg): show one note at a time. A marker behind the buttons slides to the active one.
+(() => {
+  const list = document.querySelector('.setup-tabs');
+  const mark = list.querySelector('.seg-mark');
+  const buttons = [...list.querySelectorAll('button')];
+  const place = () => {
+    const on = buttons.find((x) => x.getAttribute('aria-selected') === 'true');
+    if (!on.offsetWidth) return; // hidden from lg up
+    mark.style.setProperty('--x', on.offsetLeft + 'px');
+    mark.style.setProperty('--w', on.offsetWidth + 'px');
+  };
+  // Place the marker before it is allowed to move, so the page never loads with a slide.
+  place();
+  list.dataset.slide = '';
+  requestAnimationFrame(() => mark.classList.add('ready'));
+  // Font loading or a resize changes the button widths: follow without animating.
+  new ResizeObserver(() => { mark.classList.remove('ready'); place(); requestAnimationFrame(() => mark.classList.add('ready')); }).observe(list);
+  for (const b of buttons) b.addEventListener('click', () => {
+    document.querySelector('.setup').dataset.active = b.dataset.tab;
+    for (const x of buttons) x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+    place();
+  });
+})();
 
-// Copy buttons
-for (const btn of document.querySelectorAll('button[data-copy]')) {
-  btn.addEventListener('click', () => {
+// Copy buttons. The label rolls up to a check that draws itself, and the copied text gets a
+// short highlight sweep, so you can see what went to the clipboard.
+(() => {
+  const status = document.getElementById('copy-status');
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  for (const btn of document.querySelectorAll('button[data-copy]')) {
     const code = btn.previousElementSibling;
-    const done = () => { btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = 'Copy'), 1600); };
+    const msg = btn.querySelector('.copy-msg');
+    let timer;
+    const show = (state, text, ms) => {
+      clearTimeout(timer);
+      msg.textContent = text;
+      btn.dataset.state = state;
+      // Restart the sweep on a quick second click.
+      code.classList.remove('copy-flash'); void code.offsetWidth;
+      if (state === 'copied') code.classList.add('copy-flash');
+      status.textContent = state === 'copied' ? 'Copied to clipboard' : '';
+      timer = setTimeout(() => { delete btn.dataset.state; code.classList.remove('copy-flash'); }, ms);
+    };
     const fallback = () => {
       const r = document.createRange();
       r.selectNodeContents(code);
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Press ⌘C';
-      setTimeout(() => (btn.textContent = 'Copy'), 2000);
+      show('manual', mac ? 'Press ⌘C' : 'Press Ctrl+C', 2000);
     };
-    try { navigator.clipboard.writeText(btn.dataset.copy).then(done, fallback); } catch (e) { fallback(); }
-  });
-}
+    btn.addEventListener('click', () => {
+      try { navigator.clipboard.writeText(btn.dataset.copy).then(() => show('copied', 'Copied', 1600), fallback); } catch (e) { fallback(); }
+    });
+  }
+})();
 
 // Editor tabs: index.html and build.css
 (() => {
