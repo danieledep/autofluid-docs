@@ -168,10 +168,8 @@
   /* "Press Ctrl+C" needs room, so it sizes the button like the old label did. */
   .copy-btn[data-state="manual"] .copy-b { position: static; grid-area: 1 / 1; }
   .copy-btn[data-state="manual"] .copy-check, .copy-btn:not([data-state="manual"]) .copy-msg { display: none; }
-  .copy-check {
-    flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-    transform: scale(.6); transition: transform 0s .2s;
-  }
+  /* The stroke comes from the icon itself (src/icons/check.svg); do not set it here. */
+  .copy-check { flex: none; transform: scale(.6); transition: transform 0s .2s; }
   .copy-btn[data-state="copied"] .copy-check { transform: none; transition: transform .38s cubic-bezier(.3, 1.6, .5, 1); }
   /* The stroke resets only after the check has faded, so it doesn't vanish on the way out. */
   .copy-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s .2s; }
