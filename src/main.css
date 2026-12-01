@@ -30,6 +30,8 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-hover: var(--line-hover);
   --color-btn: var(--btn);
   --color-btn-ink: var(--btn-ink);
   --color-btn-hover: var(--btn-hover);
@@ -65,6 +67,9 @@
     --ink: #18181b;
     --muted: #5f5f68;
     --line: #e2e2e5;
+    /* Next steps of the zinc scale above --line, for outlines that need to read as controls. */
+    --line-strong: #d4d4d8;
+    --line-hover: #a1a1aa;
     --btn: #232326;
     --btn-ink: #fafafa;
     --btn-hover: #3f3f46;
@@ -79,12 +84,12 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #111113; --surface: #1a1a1d; --ink: #f2f2f3; --muted: #a0a0a8;
-      --line: #26262a; --btn: #f2f2f3; --btn-ink: #111113; --btn-hover: #d4d4d8; --add-bg: #12261a; --add-ink: #9ad9b0; --add-mark: #3fb172; --ed-bg: #161618; --ed-border: #2a2a2e; --ed-bar: #1b1b1e; --ed-lights: #3a3a3f; --ed-tab: #8a8a92; --ed-tab-on: #f2f2f3; --ed-tab-on-bg: #2a2a2f; --ed-code: #c4c4ca; --ed-bp: #fafafa; --ed-bp-bg: #303036; --ed-ln: #5c5c63; --ed-sb: #4a4a50; --ed-sb-hover: #707078; --color-primary: #5c5c5c; --color-primary-hover: #8a8a8a; --no-bg: #2c1512; --no-ink: #eaa79e; --no-mark: #d0584a; color-scheme: dark;
+      --line: #26262a; --line-strong: #3f3f46; --line-hover: #52525b; --btn: #f2f2f3; --btn-ink: #111113; --btn-hover: #d4d4d8; --add-bg: #12261a; --add-ink: #9ad9b0; --add-mark: #3fb172; --ed-bg: #161618; --ed-border: #2a2a2e; --ed-bar: #1b1b1e; --ed-lights: #3a3a3f; --ed-tab: #8a8a92; --ed-tab-on: #f2f2f3; --ed-tab-on-bg: #2a2a2f; --ed-code: #c4c4ca; --ed-bp: #fafafa; --ed-bp-bg: #303036; --ed-ln: #5c5c63; --ed-sb: #4a4a50; --ed-sb-hover: #707078; --color-primary: #5c5c5c; --color-primary-hover: #8a8a8a; --no-bg: #2c1512; --no-ink: #eaa79e; --no-mark: #d0584a; color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
     --bg: #111113; --surface: #1a1a1d; --ink: #f2f2f3; --muted: #a0a0a8;
-    --line: #26262a; --btn: #f2f2f3; --btn-ink: #111113; --btn-hover: #d4d4d8; --add-bg: #12261a; --add-ink: #9ad9b0; --add-mark: #3fb172; --ed-bg: #161618; --ed-border: #2a2a2e; --ed-bar: #1b1b1e; --ed-lights: #3a3a3f; --ed-tab: #8a8a92; --ed-tab-on: #f2f2f3; --ed-tab-on-bg: #2a2a2f; --ed-code: #c4c4ca; --ed-bp: #fafafa; --ed-bp-bg: #303036; --ed-ln: #5c5c63; --ed-sb: #4a4a50; --ed-sb-hover: #707078; --color-primary: #5c5c5c; --color-primary-hover: #8a8a8a; --no-bg: #2c1512; --no-ink: #eaa79e; --no-mark: #d0584a; color-scheme: dark;
+    --line: #26262a; --line-strong: #3f3f46; --line-hover: #52525b; --btn: #f2f2f3; --btn-ink: #111113; --btn-hover: #d4d4d8; --add-bg: #12261a; --add-ink: #9ad9b0; --add-mark: #3fb172; --ed-bg: #161618; --ed-border: #2a2a2e; --ed-bar: #1b1b1e; --ed-lights: #3a3a3f; --ed-tab: #8a8a92; --ed-tab-on: #f2f2f3; --ed-tab-on-bg: #2a2a2f; --ed-code: #c4c4ca; --ed-bp: #fafafa; --ed-bp-bg: #303036; --ed-ln: #5c5c63; --ed-sb: #4a4a50; --ed-sb-hover: #707078; --color-primary: #5c5c5c; --color-primary-hover: #8a8a8a; --no-bg: #2c1512; --no-ink: #eaa79e; --no-mark: #d0584a; color-scheme: dark;
   }
 
   *, ::before, ::after { box-sizing: border-box; }
