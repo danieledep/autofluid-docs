@@ -114,6 +114,8 @@
   /* Scrollbars. Chromium and Safari style the thumb directly so only hovering the thumb darkens it;
      Firefox has no thumb hover, so it gets the base gray through scrollbar-color. */
   ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+  /* Where the two scrollbars meet: without this Chromium and Safari paint a white square */
+  ::-webkit-scrollbar-corner { background: transparent; }
   ::-webkit-scrollbar-thumb { background-color: var(--color-primary); border: 2px solid transparent; background-clip: padding-box; border-radius: 99px; }
   ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--color-primary-hover); }
   @supports not selector(::-webkit-scrollbar) {
