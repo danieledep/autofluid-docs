@@ -212,8 +212,9 @@ export default {
           <button type="button" class="relative cursor-pointer rounded-[7px] border-0 bg-transparent px-12 py-8 [font:500_13px/16px_var(--sans)] text-muted aria-selected:bg-btn aria-selected:text-btn-ink group-data-slide/seg:aria-selected:bg-transparent motion-safe:[transition:color_.25s]" role="tab" aria-selected="false" data-tab="2">CommonJS</button>
         </div>
       </div>
-      <!-- One note at a time below lg, picked by the tabs; three columns from lg. -->
-      <div class="setup group grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[auto_1fr]" data-active="0">
+      <!-- One note at a time below lg, picked by the tabs; three columns from lg.
+           max-lg:*:px-4! pins every note to 4px below lg, so the middle one does not grow towards lg:px-20. -->
+      <div class="setup group grid grid-cols-1 max-lg:*:px-4! lg:grid-cols-3 lg:grid-rows-[auto_1fr]" data-active="0">
         <div class="grid min-w-0 gap-y-16 py-24 xl:py-40 text-[15px] leading-[1.5] text-muted lg:row-span-2 lg:grid-rows-subgrid px-4 lg:pr-20 xl:pr-40 max-lg:group-data-[active=1]:hidden max-lg:group-data-[active=2]:hidden">
           <div><h3 class="m-0 inline [font-size:inherit] [line-height:inherit] font-semibold text-ink">Vite.</h3> <p class="inline m-0">Keep <code class="chip text-[12px]">@tailwindcss/vite</code> and add a <code class="chip text-[12px]">postcss.config.js</code> with the plugin. Don’t switch the CSS transformer to Lightning&nbsp;CSS.</p></div>
           <pre class="snippet m-0 overflow-x-auto rounded-[10px] border border-line bg-surface font-mono text-[11.75px] leading-[1.7] text-ink px-16 py-14"><code class="inline-block min-w-full whitespace-pre [font:inherit]"><span class="cm">// postcss.config.js</span>
