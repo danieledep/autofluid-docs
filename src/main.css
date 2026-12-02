@@ -96,10 +96,6 @@
   /* Without Preflight nothing turns off iOS Safari's text inflation, which
      enlarges text in wide blocks that scroll sideways, such as build.css. */
   html {
-    /* Where the scrollbar takes up room (mouse and trackpad setups with classic scrollbars),
-       reserve the same width on the left so both sides of the page look equal. Overlay
-       scrollbars on touch screens take no room, so nothing changes there. */
-    scrollbar-gutter: stable both-edges;
     scroll-padding-top: env(safe-area-inset-top, 0px);
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
@@ -130,6 +126,15 @@
 /* Pieces repeated across hand-highlighted code, kept as small components so the
    markup stays readable. None of them changes with the viewport. */
 @layer components {
+  /* Where the scrollbar takes up room (mouse and trackpad setups with classic scrollbars),
+     the same width is added on the left, so both sides of the frame look equal. The bands
+     still run to the screen edge, so their hairlines do too; only what is inside them moves.
+     --scrollbar is 100vw minus the page's width (minus the safe areas), so it is 0 where
+     scrollbars overlay the page, as on touch screens. 100% here is always the page's width. */
+  .page { --scrollbar: calc(100vw - 100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+  .page > :is(header, section, footer) { padding-left: var(--scrollbar); }
+  .page-frame { left: var(--scrollbar); }
+
   /* Inline code chip */
   .chip {
     font-family: var(--mono); font-size: 0.8em; color: var(--ink);
