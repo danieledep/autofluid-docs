@@ -96,6 +96,10 @@
   /* Without Preflight nothing turns off iOS Safari's text inflation, which
      enlarges text in wide blocks that scroll sideways, such as build.css. */
   html {
+    /* Where the scrollbar takes up room (mouse and trackpad setups with classic scrollbars),
+       reserve the same width on the left so both sides of the page look equal. Overlay
+       scrollbars on touch screens take no room, so nothing changes there. */
+    scrollbar-gutter: stable both-edges;
     scroll-padding-top: env(safe-area-inset-top, 0px);
     -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
