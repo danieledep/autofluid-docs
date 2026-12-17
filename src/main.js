@@ -105,6 +105,13 @@
     ebm:   { 0: 8, 1024: 20 },             // mb-2 lg:mb-5 (eyebrow)
     mt:    { 0: 12, 1024: 28 },            // mt-3 lg:mt-7 (subtitle, body)
   };
+  // Unitless line heights that come with Tailwind's text-* sizes; the plugin interpolates them
+  // as ratios, like the sizes. Arbitrary sizes (text-[26px]) set none, so the previous one holds.
+  // The heading (leading-none), body (leading-[1.5]) and subtitle (leading-[1.1]) fix their own.
+  const ratios = {
+    'eb-lh':  { 0: 1 / 0.75, 768: 1.5, 1280: 1.75 / 1.125 }, // text-xs md:text-base xl:text-lg
+    'cta-lh': { 0: 1.25 / 0.875, 768: 1.75 / 1.25 },        // text-sm md:text-xl (xl:text-[26px] keeps 1.4)
+  };
   const stepped = (m, w) => { let v; for (const k of Object.keys(m).map(Number).sort((a, b) => a - b)) if (w >= k) v = m[k]; return v; };
   const fluid = (m, w) => {
     const pts = Object.keys(m).map(Number).sort((a, b) => a - b).map((k) => [k === 0 ? ANCHOR : k, m[k]]);
@@ -135,12 +142,13 @@
   function render() {
     v = Math.min(v, vMax());
     const wPx = pxFor(v), s = zoom();
-    const f = (k) => (mode === 'fluid' ? fluid : stepped)(props[k], v);
+    const at = mode === 'fluid' ? fluid : stepped;
     win.style.width = wPx + 'px';
     // Lay the page out at its real width, then draw it at the fixed zoom.
     mini.style.width = v + 'px';
     mini.style.transform = `scale(${s})`;
-    for (const k of Object.keys(props)) mini.style.setProperty('--' + k, f(k) + 'px');
+    for (const k of Object.keys(props)) mini.style.setProperty('--' + k, at(props[k], v) + 'px');
+    for (const k of Object.keys(ratios)) mini.style.setProperty('--' + k, at(ratios[k], v));
     body.classList.toggle('wide', v >= 768);
     mini.classList.toggle('narrow', v < 400);
     clip.style.height = mini.offsetHeight * s + 'px';
