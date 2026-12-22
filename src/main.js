@@ -68,9 +68,9 @@
   };
   layout();
   phone.addEventListener('change', layout);
-  // Start build.css scrolled so the xl rule and the start of the appended block are in view
+  // Start build.css scrolled to the h1's rules, where the added lines sit inside each selector
   const css = document.getElementById('pane-css');
-  const mark = [...css.querySelectorAll('.ln')].find((l) => l.textContent.includes('.xl\\:text-\\[72px\\] { font-size'));
+  const mark = [...css.querySelectorAll('.ln')].find((l) => l.textContent.startsWith('.text-\\[32px\\] {'));
   if (mark) css.scrollTop = mark.getBoundingClientRect().top - css.getBoundingClientRect().top - parseFloat(getComputedStyle(css).paddingTop);
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => { if (phone.matches) show(t); });
