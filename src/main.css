@@ -150,24 +150,21 @@
   .ed-code .ln.add { background: var(--add-bg); color: var(--add-ink); }
   .ed-code .ln.add::before { content: "+"; color: var(--add-mark); }
   .ed-code::-webkit-scrollbar { height: 8px; }
-  /* Horizontal scrollbar only shows while the pointer is over the code */
-  .ed-code::-webkit-scrollbar-thumb:horizontal { background-color: transparent; }
-  .ed-code:hover::-webkit-scrollbar-thumb:horizontal { background-color: var(--color-primary); }
-  .ed-code:hover::-webkit-scrollbar-thumb:horizontal:hover { background-color: var(--color-primary-hover); }
+  /* Keeps the ends of the horizontal scrollbar clear of the window's rounded corners */
+  .ed-code::-webkit-scrollbar-track:horizontal { margin-inline: 8px; }
   @supports not selector(::-webkit-scrollbar) {
-    .ed-code { scrollbar-width: thin; scrollbar-color: transparent transparent; }
-    .ed-code:hover { scrollbar-color: var(--color-primary) transparent; }
+    .ed-code { scrollbar-width: thin; scrollbar-color: var(--color-primary) transparent; }
   }
-  /* Split view (from 821px): a short fade at the top and bottom edges of each pane.
-     While hovered, the bottom fade moves up 8px so the horizontal scrollbar stays visible. */
+  /* Split view (from 821px): a short fade at the top and bottom edges of each pane. The first two
+     layers keep the scrollbars out of the fade. src/main.js sets --bar-w and --bar-h to the room
+     the scrollbars take up, which is 0 where they overlay the code. */
   @media (width >= 821px) {
     .ed-code {
-      --fade: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent);
-      -webkit-mask-image: var(--fade); mask-image: var(--fade);
-    }
-    .ed-code:hover {
-      --fade-hover: linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 28px), transparent calc(100% - 8px), #000 calc(100% - 8px));
-      -webkit-mask-image: var(--fade-hover); mask-image: var(--fade-hover);
+      --fade:
+        linear-gradient(#000, #000) 100% 0 / var(--bar-w, 0px) 100% no-repeat,
+        linear-gradient(#000, #000) 0 100% / 100% var(--bar-h, 0px) no-repeat,
+        linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent) 0 0 / 100% calc(100% - var(--bar-h, 0px)) no-repeat;
+      -webkit-mask: var(--fade); mask: var(--fade);
     }
   }
 
