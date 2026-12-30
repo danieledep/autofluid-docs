@@ -82,6 +82,16 @@
   });
 })();
 
+// Editor panes: measure the scrollbars, so the edge fade in main.css can leave them out
+(() => {
+  const measure = (pane) => {
+    pane.style.setProperty('--bar-w', pane.offsetWidth - pane.clientWidth + 'px');
+    pane.style.setProperty('--bar-h', pane.offsetHeight - pane.clientHeight + 'px');
+  };
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => measure(e.target)));
+  for (const pane of document.querySelectorAll('.ed-code')) ro.observe(pane);
+})();
+
 // Resizable window demo. The window stands in for a viewport from 390px to 920px wide;
 // everything inside is drawn at the real computed value, scaled to the window's on-screen size.
 (() => {
